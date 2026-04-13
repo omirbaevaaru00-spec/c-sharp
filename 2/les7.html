@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7-сабақ: Интерфейстер | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.8; color: #334155; }
+        .theory-card { background: white; padding: 50px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        .code-window { background: #1e293b; color: #f8fafc; padding: 25px; border-radius: 20px; font-family: 'Consolas', monospace; margin: 30px 0; border-left: 5px solid #06b6d4; overflow-x: auto; }
+        .interface-box { background: #ecfeff; border-radius: 20px; padding: 25px; margin: 30px 0; border: 1px solid #a5f3fc; }
+        h2 { color: #1e293b; margin-top: 40px; font-weight: 800; border-left: 4px solid #06b6d4; padding-left: 15px; }
+        .keyword { color: #f472b6; } .type { color: #22d3ee; } .method { color: #4ade80; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./lesson7.html" class="tab active">Теория</a>
+                <a href="./practice7.html" class="tab">Практика</a>
+                <a href="./result7.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b;">Интерфейстер (Interfaces)</h1>
+            <p style="font-size: 18px; color: #64748b;">Мүмкіндіктер мен келісімшарттар жиынтығы</p>
+
+            <h2>1. Интерфейс деген не?</h2>
+            <p>
+                <b>Интерфейс</b> — бұл класс орындауға міндетті әдістер мен қасиеттердің тізімі. Оны "техникалық тапсырма" немесе "келісімшарт" деп түсінуге болады. Интерфейс кластың ішкі логикасына араласпайды, тек "мына әдістер міндетті түрде болуы керек" деген талап қояды.
+                C# тілінде интерфейстердің аты дәстүрлі түрде <b>"I"</b> әрпінен басталады (мысалы, <i>IMovable</i>, <i>IDrawable</i>).
+            </p>
+
+            
+
+            <h2>2. Интерфейсті жариялау және іске асыру</h2>
+            <p>Интерфейсте әдістердің тек қолтаңбасы (аты және параметрлері) болады, бірақ олардың денесі (іске асырылуы) болмайды.</p>
+
+            <div class="code-window">
+                <span class="keyword">interface</span> <span class="type">IVehicle</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">void</span> <span class="method">StartEngine</span>(); <span class="comment">// Денесі жоқ</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">int</span> Speed { <span class="keyword">get</span>; <span class="keyword">set</span>; }<br>
+                }<br><br>
+                <span class="keyword">class</span> <span class="type">Car</span> : <span class="type">IVehicle</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public int</span> Speed { <span class="keyword">get</span>; <span class="keyword">set</span>; }<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public void</span> <span class="method">StartEngine</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="string">"Қозғалтқыш оталды!"</span>);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+
+            <h2>3. Көптік иерархия (Multiple Implementation)</h2>
+            <p>
+                Естеріңізде болса, C# тілінде класс тек бір ғана ата-анадан мұрагерлік ала алатын еді. Бірақ интерфейстердің артықшылығы — бір класс <b>бірнеше интерфейсті</b> қатар іске асыра алады.
+            </p>
+
+            <div class="interface-box">
+                <b>Мысалы:</b> "Ұшатын көлік" класы әрі <i>IFlyable</i>, әрі <i>IDriveable</i> интерфейстерін қолдана алады. Бұл кодты икемді және модульді етеді.
+            </div>
+
+            <h2>4. Интерфейс пен Абстрактілі кластың айырмашылығы</h2>
+            <ul>
+                <li><b>Мұрагерлік:</b> Класс тек бір абстрактілі кластан тарай алады, бірақ көптеген интерфейстерді қолдана алады.</li>
+                <li><b>Мазмұны:</b> Абстрактілі класта айнымалылар мен іске асырылған әдістер болуы мүмкін. Интерфейсте (C# жаңа нұсқаларына дейін) тек бос әдістер ғана болған.</li>
+                <li><b>Мақсаты:</b> Абстрактілі класс "кім екенін" (is-a), интерфейс "не істей алатынын" (can-do) сипаттайды.</li>
+            </ul>
+
+            <h2>5. Неге интерфейс маңызды?</h2>
+            <p>
+                Интерфейстер жүйенің бөліктерін бір-біріне тәуелсіз етуге (loose coupling) көмектеседі. Сіз нақты кластың қалай жұмыс істейтінін білмей-ақ, оның интерфейсі арқылы команда бере аласыз. Бұл әсіресе үлкен жобаларда және тест жазуда (Unit Testing) өте маңызды.
+            </p>
+
+              <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice7.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

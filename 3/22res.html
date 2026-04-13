@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нәтиже - Dictionary | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .tab {
+            padding: 8px 20px;
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: 700;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .tab.active { background: #e2e8f0; color: #1e293b; }
+        
+        .nav-link { text-decoration: none; color: #64748b; font-weight: 600; margin-left: 20px; }
+        .nav-link.active { color: #0f172a; font-weight: 700; }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.4) !important;
+        }
+    </style>
+</head>
+
+<body class="bg-light" style="font-family: 'Montserrat', sans-serif; background-color: #f8fafc; margin: 0;">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="margin-top: 30px; max-width: 900px; margin-left: auto; margin-right: auto; padding: 0 20px;">
+        <div class="top-nav">
+            <a href="./module3.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./222.html" class="tab">Теория</a>
+                <a href="./prac2.html" class="tab">Практика</a>
+                <a href="./22res.html" class="tab active">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="content-card"
+            style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 500px; background: white; border-radius: 40px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05); margin-top: 20px; padding: 50px; border-top: 10px solid #7c3aed;">
+
+            <div id="trophy-box"
+                style="background: #f3f4f6; width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; transition: 0.8s transform cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                <span id="emoji" style="font-size: 70px;">⏳</span>
+            </div>
+
+            <h1 id="percentDisplay" style="font-size: 100px; font-weight: 900; margin: 0; color: #0f172a; letter-spacing: -3px;">0%</h1>
+            
+            <div style="background: #f8fafc; padding: 10px 25px; border-radius: 15px; margin-top: 15px;">
+                <p id="scoreDisplay" style="font-size: 18px; font-weight: 800; color: #475569; margin: 0; letter-spacing: 1px; text-transform: uppercase;">
+                    ҰПАЙ: 0 / 10
+                </p>
+            </div>
+            
+            <p id="feedbackText" style="font-size: 18px; color: #64748b; margin-top: 25px; font-weight: 500; max-width: 500px; line-height: 1.6;">
+                Нәтиже есептелуде...
+            </p>
+
+            <div style="display: flex; gap: 20px; margin-top: 50px; flex-wrap: wrap; justify-content: center;">
+                <a href="./2prac.html" class="action-btn"
+                    style="padding: 20px 45px; border: 2px solid #e2e8f0; border-radius: 50px; text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: 800; color: #1e293b; transition: 0.3s; background: white;">
+                    🔄 ҚАЙТАЛАУ
+                </a>
+                <a href="./333.html" class="action-btn"
+                    style="padding: 20px 45px; text-decoration: none; background: #7c3aed; color: white; border-radius: 50px; font-weight: 800; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3); transition: 0.3s;">
+                    КЕЛЕСІ САБАҚ <span style="font-size: 20px;">➡️</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // "dictionary_score" кілті бойынша практика бетінен деректі аламыз
+        const score = parseInt(localStorage.getItem('dictionary_score')) || 0;
+        const totalQuestions = 10;
+        const percent = (score / totalQuestions) * 100;
+
+        const percentElement = document.getElementById('percentDisplay');
+        const scoreElement = document.getElementById('scoreDisplay');
+        const emojiElement = document.getElementById('emoji');
+        const trophyBox = document.getElementById('trophy-box');
+        const feedback = document.getElementById('feedbackText');
+
+        // Сандардың анимациясы (сәндік үшін)
+        let currentPercent = 0;
+        const duration = 1500; 
+        const interval = 20;
+        const step = percent / (duration / interval);
+
+        const counter = setInterval(() => {
+            currentPercent += step;
+            if (currentPercent >= percent) {
+                percentElement.innerText = Math.round(percent) + "%";
+                clearInterval(counter);
+            } else {
+                percentElement.innerText = Math.round(currentPercent) + "%";
+            }
+        }, interval);
+
+        scoreElement.innerText = "ЖАЛПЫ ҰПАЙ: " + score + " / " + totalQuestions;
+
+        // Нәтижеге қарай стильдерді өзгерту
+        if (percent < 50) {
+            percentElement.style.color = "#ef4444"; // Red
+            emojiElement.innerText = "🧩";
+            trophyBox.style.background = "#fee2e2";
+            feedback.innerText = "Сөздіктер (Dictionary) тақырыбы аздап қиындық тудырды ма? Теорияны тағы бір рет оқып шығуды ұсынамыз.";
+        } else if (percent < 90) {
+            percentElement.style.color = "#f59e0b"; // Orange
+            emojiElement.innerText = "⚡";
+            trophyBox.style.background = "#ffedd5";
+            feedback.innerText = "Жақсы нәтиже! Сіз 'Кілт-Мән' принципін түсіндіңіз, бірақ кейбір нюанстарды (null, бірегейлік) бекіту керек.";
+        } else {
+            percentElement.style.color = "#7c3aed"; // Purple
+            emojiElement.innerText = "💎";
+            trophyBox.style.background = "#f5f3ff";
+            trophyBox.style.transform = "scale(1.1)";
+            feedback.innerText = "Керемет! Сіз Dictionary-ді нағыз кәсіби маман сияқты меңгеріп шықтыңыз. O(1) жылдамдығы енді сіздің қолыңызда!";
+        }
+    </script>
+
+</body>
+</html>

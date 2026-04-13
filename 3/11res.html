@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нәтиже - List және ArrayList | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-light" style="font-family: 'Montserrat', sans-serif;">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="margin-top: 30px; max-width: 900px; margin-left: auto; margin-right: auto; padding: 0 20px;">
+        <div class="top-nav">
+            <a href="./module3.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./111.html" class="tab">Теория</a>
+                <a href="./prac1.html" class="tab">Практика</a>
+                <a href="./11res.html" class="tab active">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="content-card"
+            style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 450px; background: white; border-radius: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); margin-top: 20px; padding: 40px;">
+
+            <div id="trophy-box"
+                style="background: #fef9c3; width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; transition: 0.5s;">
+                <span id="emoji" style="font-size: 60px;">🏆</span>
+            </div>
+
+            <h1 id="percentDisplay" style="font-size: 90px; font-weight: 900; margin: 0; color: #1e293b; letter-spacing: -2px;">0%</h1>
+            <p id="scoreDisplay" style="font-size: 20px; font-weight: 700; color: #64748b; margin-top: 10px; letter-spacing: 2px; text-transform: uppercase;">
+                ЖАЛПЫ ҰПАЙ: 0 / 10
+            </p>
+            
+            <p id="feedbackText" style="font-size: 16px; color: #94a3b8; margin-top: 5px; font-weight: 500;">
+                Керемет нәтиже! Сіз динамикалық тізімдерді меңгердіңіз.
+            </p>
+
+            <div style="display: flex; gap: 15px; margin-top: 45px; flex-wrap: wrap; justify-content: center;">
+                <a href="./prac1.html" 
+                    style="padding: 18px 40px; border: 2px solid #e2e8f0; border-radius: 50px; text-decoration: none; display: flex; align-items: center; gap: 10px; font-weight: bold; color: #1e293b; transition: 0.3s;">
+                    🔄 ҚАЙТАЛАУ
+                </a>
+                <a href="./222.html" 
+                    style="padding: 18px 40px; text-decoration: none; background: #7c3aed; color: white; border-radius: 50px; font-weight: bold; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3); transition: 0.3s;">
+                    КЕЛЕСІ: DICTIONARY <span style="font-size: 20px;">➡️</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Practice бетінде сақталған Модуль 3, Сабақ 1 нәтижесін алу
+        const score = parseInt(localStorage.getItem('csharp_m3_s1_score')) || 0;
+        const percent = score * 10;
+
+        const percentElement = document.getElementById('percentDisplay');
+        const scoreElement = document.getElementById('scoreDisplay');
+        const emojiElement = document.getElementById('emoji');
+        const trophyBox = document.getElementById('trophy-box');
+        const feedback = document.getElementById('feedbackText');
+
+        // Мәндерді экранға шығару
+        percentElement.innerText = percent + "%";
+        scoreElement.innerText = "ЖАЛПЫ ҰПАЙ: " + score + " / 10";
+
+        // Нәтижеге қарай стилистика мен мәтінді өзгерту
+        if (percent < 50) {
+            percentElement.style.color = "#ef4444"; 
+            emojiElement.innerText = "💡";
+            trophyBox.style.background = "#fee2e2";
+            feedback.innerText = "Теорияны қайта қарап шығуды ұсынамыз.";
+        } else if (percent < 80) {
+            percentElement.style.color = "#f59e0b"; 
+            emojiElement.innerText = "🚀";
+            trophyBox.style.background = "#ffedd5";
+            feedback.innerText = "Жақсы нәтиже! Аздап ізденіс керек.";
+        } else {
+            percentElement.style.color = "#10b981"; 
+            emojiElement.innerText = "🏆";
+            trophyBox.style.background = "#d1fae5";
+            feedback.innerText = "Керемет! Сіз бұл тақырыпты толық меңгердіңіз.";
+        }
+    </script>
+
+</body>
+</html>

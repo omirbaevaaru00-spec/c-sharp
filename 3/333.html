@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-сабақ: Queue және Stack | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: #334155;
+            background-color: #f8fafc;
+        }
+
+        .theory-card {
+            background: white;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+            margin-bottom: 40px;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #7c3aed;
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin: 25px 0;
+        }
+
+        .code-window {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 20px;
+            font-family: 'Consolas', monospace;
+            position: relative;
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+
+        .code-window::before {
+            content: "C# Code";
+            position: absolute;
+            top: 0;
+            right: 20px;
+            background: #334155;
+            padding: 2px 10px;
+            font-size: 12px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-top: 40px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .keyword { color: #ff79c6; }
+        .type { color: #8be9fd; }
+        .method { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+        .string { color: #f1fa8c; }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .concept-item {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 25px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .concept-item:hover {
+            border-color: #7c3aed;
+            transform: translateY(-5px);
+        }
+
+        .concept-item b {
+            color: #7c3aed;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .comparison-table th { background: #f8fafc; padding: 15px; text-align: left; border-bottom: 2px solid #e2e8f0; color: #1e293b; }
+        .comparison-table td { padding: 15px; border-bottom: 1px solid #f1f5f9; }
+
+        .tab {
+            padding: 10px 25px;
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: 700;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+        .tab.active { background: #e2e8f0; color: #1e293b; }
+    </style>
+</head>
+
+<body class="bg-light">
+
+   <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module3.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./333.html" class="tab active">Теория</a>
+                <a href="./3prac.html" class="tab">Практика</a>
+                <a href="./33res.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 40px; font-weight: 900; color: #0f172a; margin-bottom: 10px; letter-spacing: -1px;">Queue және Stack</h1>
+            <p style="font-size: 20px; color: #64748b; margin-bottom: 30px;">Мәліметтерді өңдеудің кезектілік принциптері</p>
+
+            <div class="highlight-box">
+                Бағдарламалауда мәліметтерді тек сақтау ғана емес, оларды <b>қандай ретпен</b> алу да маңызды. Бүгін біз "бірінші келген — бірінші шығады" және "соңғы келген — бірінші шығады" принциптерін қарастырамыз.
+            </div>
+
+            <h2>1. Queue (Кезек) — FIFO принципі</h2>
+            <p>
+                <b>Queue</b> (Кезек) — бұл элементтер <b>FIFO</b> (First In, First Out) принципімен өңделетін коллекция. Яғни, бірінші қосылған элемент бірінші болып алынады. Бұл дүкендегі кезекке немесе принтердің басып шығару кезегіне ұқсайды.
+            </p>
+
+            
+
+            <div class="code-window">
+                <span class="keyword">using</span> System.Collections.Generic;<br><br>
+                <span class="type">Queue&lt;string&gt;</span> clients = <span class="keyword">new</span> <span class="type">Queue&lt;string&gt;</span>();<br><br>
+                <span class="comment">// Элемент қосу (Кезекке тұру)</span><br>
+                clients.<span class="method">Enqueue</span>(<span class="string">"Арман"</span>);<br>
+                clients.<span class="method">Enqueue</span>(<span class="string">"Әлия"</span>);<br><br>
+                <span class="comment">// Бірінші элементті алу және өшіру</span><br>
+                <span class="type">string</span> served = clients.<span class="method">Dequeue</span>(); <span class="comment">// Арман шығады</span><br><br>
+                <span class="comment">// Кезектің басында кім тұрғанын көру (өшірмей)</span><br>
+                <span class="type">string</span> next = clients.<span class="method">Peek</span>(); <span class="comment">// Әлия</span>
+            </div>
+
+            <h2>2. Stack (Стек) — LIFO принципі</h2>
+            <p>
+                <b>Stack</b> (Стек) — бұл элементтер <b>LIFO</b> (Last In, First Out) принципімен өңделетін коллекция. Соңғы қосылған элемент бірінші болып алынады. Оны тарелкалар жинағымен салыстыруға болады: ең үстіне қойған тарелкаңызды бірінші болып аласыз.
+            </p>
+
+            
+
+            <div class="code-window">
+                <span class="type">Stack&lt;string&gt;</span> history = <span class="keyword">new</span> <span class="type">Stack&lt;string&gt;</span>();<br><br>
+                <span class="comment">// Элемент қосу (Үстіне жинау)</span><br>
+                history.<span class="method">Push</span>(<span class="string">"Google.kz"</span>);<br>
+                history.<span class="method">Push</span>(<span class="string">"Youtube.com"</span>);<br><br>
+                <span class="comment">// Соңғы элементті алу және өшіру</span><br>
+                <span class="type">string</span> lastPage = history.<span class="method">Pop</span>(); <span class="comment">// Youtube.com шығады</span><br><br>
+                <span class="comment">// Ең үстінде не тұрғанын көру</span><br>
+                <span class="type">string</span> current = history.<span class="method">Peek</span>(); <span class="comment">// Google.kz</span>
+            </div>
+
+            <h2>Қолданылу аймақтары</h2>
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <b>Queue қолданылады:</b>
+                    <ul>
+                        <li>Хабарламалар кезегі (Messaging)</li>
+                        <li>Алгоритмдер (BFS - еніне іздеу)</li>
+                        <li>Принтер тапсырмалары</li>
+                    </ul>
+                </div>
+                <div class="concept-item">
+                    <b>Stack қолданылады:</b>
+                    <ul>
+                        <li>"Артқа қайтару" (Undo/Redo)</li>
+                        <li>Алгоритмдер (DFS - тереңіне іздеу)</li>
+                        <li>Жақшалардың дұрыстығын тексеру</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Негізгі әдістерді салыстыру</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>Әрекет</th>
+                    <th>Queue (Кезек)</th>
+                    <th>Stack (Стек)</th>
+                </tr>
+                <tr>
+                    <td>Қосу</td>
+                    <td><code>Enqueue()</code></td>
+                    <td><code>Push()</code></td>
+                </tr>
+                <tr>
+                    <td>Алу (Өшіру)</td>
+                    <td><code>Dequeue()</code></td>
+                    <td><code>Pop()</code></td>
+                </tr>
+                <tr>
+                    <td>Көру (Өшірмеу)</td>
+                    <td><code>Peek()</code></td>
+                    <td><code>Peek()</code></td>
+                </tr>
+                <tr>
+                    <td>Саны</td>
+                    <td><code>Count</code></td>
+                    <td><code>Count</code></td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: flex-end; align-items: center;">
+                <a href="./3prac.html" 
+                    style="background: #7c3aed; color: white; padding: 18px 45px; border-radius: 50px; text-decoration: none; font-weight: 800; transition: 0.3s; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);">ПРАКТИКАҒА ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

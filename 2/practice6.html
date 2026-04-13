@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Абстракция - Практика</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .practice-wrapper {
+            display: flex;
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: stretch;
+            padding: 20px;
+        }
+
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logic-card {
+            background: #10091d; /* Қою күлгін */
+            color: white;
+            padding: 35px;
+            border-radius: 35px;
+            height: 100%;
+        }
+
+        .test-card {
+            background: white;
+            padding: 35px;
+            border-radius: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            height: 100%;
+            overflow-y: auto;
+            max-height: 85vh;
+        }
+
+        .logic-item {
+            margin-bottom: 25px;
+        }
+
+        .logic-input {
+            width: 100%;
+            background: #201334;
+            border: 1px solid #7c3aed;
+            padding: 12px;
+            color: white;
+            border-radius: 10px;
+            margin-top: 8px;
+            outline: none;
+        }
+
+        .test-item {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover { background: #f5f3ff; }
+
+        .check-btn {
+            width: 100%;
+            background: #6e46c9;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .check-btn:hover { background: #7c3aed; }
+
+        .top-nav {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .tab {
+            padding: 8px 20px;
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: 700;
+            border-radius: 20px;
+        }
+
+        .tab.active { background: #ede9fe; color: #4c1d95; }
+        
+        .badge-theory {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="margin-top: 30px;">
+        <div class="top-nav">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b;">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson6.html" class="tab">Теория</a>
+                <a href="./practice6.html" class="tab active">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="practice-wrapper">
+            <div class="column">
+                <div class="logic-card">
+                    <div class="badge-theory" style="background:rgba(139,92,246,0.2); color:#ddd6fe; margin-bottom:20px;">🧩 ИДЕЯЛАР ЛОГИКАСЫ</div>
+
+                    <div class="logic-item">
+                        <p>1. Абстрактілі класты жариялау үшін қолданылатын сөз:</p>
+                        <input type="text" class="logic-input" id="l1" placeholder="a...">
+                    </div>
+                    <div class="logic-item">
+                        <p>2. Абстрактілі әдістің несі болмайды (тән, дене)?</p>
+                        <input type="text" class="logic-input" id="l2" placeholder="Body / Дене">
+                    </div>
+                    <div class="logic-item">
+                        <p>3. Абстрактілі кластан объект жасауға бола ма?</p>
+                        <input type="text" class="logic-input" id="l3" placeholder="Иә/Жоқ">
+                    </div>
+                    <div class="logic-item">
+                        <p>4. Мұрагер класс абстрактілі әдісті қай сөзбен іске асырады?</p>
+                        <input type="text" class="logic-input" id="l4" placeholder="o...">
+                    </div>
+                    <div class="logic-item">
+                        <p>5. Тек қажетті детальдарды көрсетіп, қалғанын жасыру:</p>
+                        <input type="text" class="logic-input" id="l5" placeholder="А...">
+                    </div>
+
+                    <button class="check-btn" onclick="checkLogic()">ТЕКСЕРУ</button>
+                    <p id="logic-res" style="margin-top:15px; text-align:center; font-weight:700;"></p>
+                </div>
+            </div>
+
+            <div class="column">
+                <div class="test-card">
+                    <div class="badge-theory" style="background:#f1f5f9; color:#64748b; margin-bottom:20px;">🎯 АБСТРАКЦИЯ ТЕСТІ</div>
+
+                    <div id="test-list">
+                        <div class="test-item">
+                            <p><strong>1. Абстрактілі кластың басты мақсаты не?</strong></p>
+                            <label class="option"><input type="radio" name="q1" value="correct"> Басқа кластар үшін шаблон (үлгі) болу</label>
+                            <label class="option"><input type="radio" name="q1" value="wrong"> Кодты жасырын орындау</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>2. abstract әдісі бар класс міндетті түрде қандай болуы керек?</strong></p>
+                            <label class="option"><input type="radio" name="q2" value="correct"> abstract</label>
+                            <label class="option"><input type="radio" name="q2" value="wrong"> sealed</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>3. Абстрактілі класта кәдімгі (іске асырылған) әдістер болуы мүмкін бе?</strong></p>
+                            <label class="option"><input type="radio" name="q3" value="correct"> Иә, кез келген әдіс болуы мүмкін</label>
+                            <label class="option"><input type="radio" name="q3" value="wrong"> Жоқ, тек абстрактілі әдістер</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>4. abstract әдісі қалай аяқталады?</strong></p>
+                            <label class="option"><input type="radio" name="q4" value="correct"> Нүктелі үтірмен ( ; )</label>
+                            <label class="option"><input type="radio" name="q4" value="wrong"> Жақшалармен { }</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>5. Нақты мұрагер класс ата-анасының абстрактілі әдістерін іске асыруға міндетті ме?</strong></p>
+                            <label class="option"><input type="radio" name="q5" value="correct"> Иә, міндетті түрде</label>
+                            <label class="option"><input type="radio" name="q5" value="wrong"> Жоқ, міндетті емес</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>6. Абстрактілі кластың конструкторы болуы мүмкін бе?</strong></p>
+                            <label class="option"><input type="radio" name="q6" value="correct"> Иә, мұрагерлерге дерек беру үшін</label>
+                            <label class="option"><input type="radio" name="q6" value="wrong"> Жоқ, объект жасалмайтындықтан болмайды</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>7. Абстрактілі кластың объектісін жасауға тырысқанда не болады?</strong></p>
+                            <label class="option"><input type="radio" name="q7" value="correct"> Компиляция қатесі (Error)</label>
+                            <label class="option"><input type="radio" name="q7" value="wrong"> Объект бос (null) болып жасалады</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>8. Абстрактілі әдістер private бола ала ма?</strong></p>
+                            <label class="option"><input type="radio" name="q8" value="wrong"> Иә</label>
+                            <label class="option"><input type="radio" name="q8" value="correct"> Жоқ (өйткені мұрагер оны көрмейді)</label>
+                        </div>
+                        <div class="test-item">
+                            <p><strong>9. Абстракция ООП-ның нешінші принципі болып саналады?</strong></p>
+                            <label class="option"><input type="radio" name="q9" value="correct"> Негізгі 4 принциптің бірі</label>
+                            <label class="option"><input type="radio" name="q9" value="wrong"> Қосымша принцип</label>
+                        </div>
+                        <div class="test-item" style="border:none;">
+                            <p><strong>10. Абстрактілі класс басқа абстрактілі кластан мұра ала ала ма?</strong></p>
+                            <label class="option"><input type="radio" name="q10" value="correct"> Иә, болады</label>
+                            <label class="option"><input type="radio" name="q10" value="wrong"> Жоқ, болмайды</label>
+                        </div>
+                    </div>
+
+                    <button class="check-btn" style="background:#7c3aed; margin-top:20px;" onclick="finishTest()">НӘТИЖЕНІ КӨРУ →</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function checkLogic() {
+            let correct = 0;
+            const l1 = document.getElementById('l1').value.toLowerCase().trim();
+            const l2 = document.getElementById('l2').value.toLowerCase().trim();
+            const l3 = document.getElementById('l3').value.toLowerCase().trim();
+            const l4 = document.getElementById('l4').value.toLowerCase().trim();
+            const l5 = document.getElementById('l5').value.toLowerCase().trim();
+
+            if (l1 === 'abstract') correct++;
+            if (l2 === 'body' || l2 === 'дене' || l2 === 'денесі') correct++;
+            if (l3 === 'жоқ' || l3 === 'жок' || l3 === 'no') correct++;
+            if (l4 === 'override') correct++;
+            if (l5.includes('абстракция')) correct++;
+
+            const res = document.getElementById('logic-res');
+            res.innerText = `Дұрысы: ${correct} / 5`;
+            res.style.color = correct === 5 ? "#a78bfa" : "#fbbf24";
+        }
+
+        function finishTest() {
+            let score = 0;
+            for (let i = 1; i <= 10; i++) {
+                const q = document.querySelector(`input[name="q${i}"]:checked`);
+                if (q && q.value === "correct") score++;
+            }
+            localStorage.setItem('csharp_m2_s6_score', score);
+            window.location.href = "./result6.html";
+        }
+    </script>
+</body>
+</html>
+

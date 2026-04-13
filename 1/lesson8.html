@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Әдістер (Functions) - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .important-note {
+            border-left: 5px solid #8b5cf6;
+            background: #f5f3ff;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .method-structure {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        .keyword { color: #8b5cf6; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson8.html" class="tab active">Теория</a>
+                <a href="./practice8.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory" style="background: #ede9fe; color: #8b5cf6;">🛠️ МОДУЛЬДІЛІК</div>
+            <h1 class="theory-title">8. Әдістер (Methods / Functions)</h1>
+            
+            <div class="theory-text">
+                <h3>1. Әдіс дегеніміз не?</h3>
+                <p>Бағдарлама күрделенген сайын, оның ішіндегі кодтар қайталана бастайды. Мысалы, бағдарламаның бес жерінде пайдаланушының атын сұрап, амандасу керек болса, бірдей кодты бес рет жазу — қате жол (DRY - Don't Repeat Yourself принципі). <strong>Әдіс</strong> — бұл белгілі бір тапсырманы орындайтын және қажет кезінде атымен шақырылатын код блогы. Оны белгілі бір "қызмет көрсетуші" немесе "кіші бағдарлама" деп қарастыруға болады.</p>
+
+                
+
+                <h3>2. Әдістің құрылымы</h3>
+                <p>C# тілінде әдісті жариялау келесі элементтерден тұрады:</p>
+                <div class="method-structure">
+                    <strong>Қолжетімділік модификаторы + Қайтаратын тип + Аты + (Параметрлер) { Код }</strong>
+                </div>
+                <ul>
+                    <li><span class="keyword">Қайтаратын тип:</span> әдіс жұмыс соңында қандай нәтиже береді (int, string т.б.). Егер әдіс ештеңе қайтармаса, <strong>void</strong> деп жазылады.</li>
+                    <li><span class="keyword">Параметрлер:</span> әдіс ішіне өңдеу үшін жіберілетін мәліметтер.</li>
+                </ul>
+
+                <h3>3. Параметрлер және Аргументтер</h3>
+                <p>Әдістер сырттан мәлімет қабылдай алады. Мысалы, екі санды қосатын әдіс құрсақ, сол екі сан оның параметрлері болады.</p>
+
+                <div class="code-block">
+                    // Әдісті жариялау<br>
+                    static void SayHello(string name) {<br>
+                    &nbsp;&nbsp;Console.WriteLine("Сәлем, " + name + "!");<br>
+                    }<br><br>
+                    // Әдісті шақыру (Main ішінде)<br>
+                    SayHello("Айбек"); // Шығыс: Сәлем, Айбек!
+                </div>
+
+                <h3>4. Мәнді қайтару (Return)</h3>
+                <p>Кейде әдіс тек әрекет орындап қана қоймай, есептеу нәтижесін негізгі бағдарламаға қайтаруы керек. Ол үшін <span class="keyword">return</span> кілттік сөзі қолданылады. Бұл жағдайда әдіс типі <code>void</code> болмауы тиіс.</p>
+
+                <div class="code-block" style="background: #0f172a;">
+                    static int Multiply(int a, int b) {<br>
+                    &nbsp;&nbsp;return a * b;<br>
+                    }<br><br>
+                    int result = Multiply(5, 4); // result енді 20-ға тең
+                </div>
+
+                <h3>5. Әдістерді не үшін қолданамыз?</h3>
+                <p>Әдістерді қолданудың үш басты себебі бар:</p>
+                <ol>
+                    <li><strong>Қайта қолдану:</strong> Кодты бір рет жазып, оны жүз рет қолдануға болады.</li>
+                    <li><strong>Оқылу:</strong> Бағдарламаның негізгі бөлімі (Main) қысқа әрі түсінікті болады.</li>
+                    <li><strong>Тестілеу:</strong> Әрбір әдісті бөлек-бөлек тексеріп, қателерді оңай табуға болады.</li>
+                </ul>
+
+                
+
+                <div class="important-note">
+                    Есіңізде болсын: Әдіс атауы оның іс-әрекетін білдіруі керек (мысалы, <code>CalculatePrice</code>, <code>SaveData</code>). Әдетте C# тілінде әдіс аттары бас әріппен басталады (PascalCase).
+                </div>
+
+                <h3>Қорытынды</h3>
+                <p>Әдістер — бағдарламалаудың құрылыс блоктары. Олар кодты жүйелеп, бағдарламаның икемділігін арттырады. Әдістерді дұрыс қолдану арқылы сіз үлкен әрі күрделі жобаларды шағын, басқарылатын бөлшектерден құрастыра аласыз. Келесі тақырыпта біз бағдарламада жиі кездесетін қателермен және оларды қалай түзету (Debug) керектігімен танысамыз.</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract8.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

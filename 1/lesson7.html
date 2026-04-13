@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Массивтер - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .important-note {
+            border-left: 5px solid #3b82f6;
+            background: #eff6ff;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .visual-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        .index-box {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border: 2px solid #3b82f6;
+            margin: 0 5px;
+            font-weight: bold;
+            background: white;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson7.html" class="tab active">Теория</a>
+                <a href="./practice7.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory" style="background: #dbeafe; color: #3b82f6;">📦 ДЕРЕКТЕР ҚОРЫ</div>
+            <h1 class="theory-title">7. Массивтер (Arrays)</h1>
+            
+            <div class="theory-text">
+                <h3>1. Массив дегеніміз не?</h3>
+                <p>Елестетіп көріңіз, сізге сыныптағы 30 оқушының бағасын сақтау керек. Ол үшін 30 бөлек айнымалы (grade1, grade2...) құру өте қиын әрі тиімсіз. <strong>Массив</strong> — бір типті деректердің реттелген тізбегін бір ғана атаумен сақтауға мүмкіндік беретін контейнер. Массивтің басты ерекшелігі — оның өлшемі құрылған кезде анықталады және бағдарлама барысында өзгермейді.</p>
+
+                
+
+                <h3>2. Массивті жариялау және толтыру</h3>
+                <p>C# тілінде массив жариялау үшін типтен кейін тік жақша <code>[]</code> қойылады. Массивті бірнеше жолмен құруға болады:</p>
+
+                <div class="code-block">
+                    // 1-әдіс: Өлшемін көрсетіп құру (5 орын бөлу)<br>
+                    int[] numbers = new int[5];<br><br>
+                    // 2-әдіс: Мәндерін бірден беру<br>
+                    string[] cars = { "BMW", "Toyota", "Ford" };
+                </div>
+
+                <h3>3. Индекстеу: 0-ден басталатын әлем</h3>
+                <p>Массивтің әрбір элементінің өз нөмірі немесе <strong>индексі</strong> болады. Ең маңызды ереже: бағдарламалауда санау <strong>әрқашан 0-ден басталады</strong>. Демек, массивтің бірінші элементі 0-ші индексте, екіншісі 1-ші индексте орналасады.</p>
+
+                <div class="visual-box">
+                    Мән: [ 10 ] [ 20 ] [ 30 ] [ 40 ]<br>
+                    Индекс: &nbsp;&nbsp;0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3
+                </div>
+
+                <div class="important-note">
+                    Егер сіз 5 элементі бар массивтің 5-ші индексіне жүгінсеңіз, бағдарлама "IndexOutOfRangeException" қатесін шығарып, тоқтап қалады. Себебі соңғы индекс әрқашан <code>Length - 1</code>-ге тең.
+                </div>
+
+                <h3>4. Массив және Циклдер</h3>
+                <p>Массивтер циклдермен жұмыс істеуге арналған. Жиі қолданылатын әдіс — <code>for</code> циклі арқылы барлық элементтерді аралап шығу. Сондай-ақ, C# тілінде жиымдар үшін арнайы <strong>foreach</strong> циклі бар.</p>
+
+                <div class="code-block" style="background: #0f172a;">
+                    int[] grades = { 90, 85, 100, 70 };<br><br>
+                    // Барлық бағаны экранға шығару<br>
+                    foreach (int g in grades) {<br>
+                    &nbsp;&nbsp;Console.WriteLine("Баға: " + g);<br>
+                    }
+                </div>
+
+                <h3>5. Массивтің пайдалы қасиеттері</h3>
+                <ul>
+                    <li><code>Array.Length</code> — массивтегі элементтер санын қайтарады.</li>
+                    <li><code>Array.Sort()</code> — массивті өсу ретімен сұрыптайды.</li>
+                    <li><code>Array.Reverse()</code> — элементтердің ретін кері айналдырады.</li>
+                </ul>
+
+                
+
+                <h3>Қорытынды</h3>
+                <p>Массивтер — деректерді жүйелеудің алғашқы қадамы. Олар жадты үнемдейді және кодты жинақы етеді. Массивтің 0-ден басталатынын және оның ұзындығы тұрақты екенін есте сақтау — кәсіби бағдарламашы болудың маңызды талабы. Келесі тақырыптарда біз осы массивтерді өңдейтін арнайы әдістерді (функцияларды) қарастыратын боламыз.</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract7.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

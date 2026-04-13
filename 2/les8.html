@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-сабақ: Статикалық мүшелер | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.8; color: #334155; }
+        .theory-card { background: white; padding: 50px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        .code-window { background: #1a1a1a; color: #d4d4d4; padding: 25px; border-radius: 20px; font-family: 'Consolas', monospace; margin: 30px 0; border-left: 5px solid #ef4444; overflow-x: auto; }
+        .static-box { background: #fef2f2; border-radius: 20px; padding: 25px; margin: 30px 0; border: 1px solid #fee2e2; }
+        h2 { color: #1e293b; margin-top: 40px; font-weight: 800; border-left: 4px solid #ef4444; padding-left: 15px; }
+        .keyword { color: #569cd6; } .type { color: #4ec9b0; } .method { color: #dcdcaa; } .string { color: #ce9178; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./lesson8.html" class="tab active">Теория</a>
+                <a href="./practice8.html" class="tab">Практика</a>
+                <a href="./result8.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b;">Статикалық мүшелер (Static)</h1>
+            <p style="font-size: 18px; color: #64748b;">Объектілерге емес, класқа тиесілі деректер</p>
+
+            <h2>1. Static деген не?</h2>
+            <p>
+                Әдетте, кластың айнымалылары мен әдістері әрбір объект үшін бөлек жасалады. Бірақ егер біз мүшені <code>static</code> деп жарияласақ, ол <b>бүкіл класс үшін бір ғана данада</b> болады. 
+                Статикалық мүшелерді шақыру үшін объект жасаудың қажеті жоқ, оларға тікелей класс аты арқылы жүгінеміз.
+            </p>
+
+            
+
+            <h2>2. Статикалық айнымалылар</h2>
+            <p>Статикалық айнымалылар көбінесе ортақ санауыштар немесе тұрақты параметрлер үшін қолданылады.</p>
+
+            <div class="code-window">
+                <span class="keyword">class</span> <span class="type">User</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public static int</span> UserCount = 0; <span class="comment">// Ортақ санауыш</span><br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public</span> <span class="type">User</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UserCount++; <span class="comment">// Жаңа қолданушы қосылған сайын артады</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+
+            <h2>3. Статикалық әдістер</h2>
+            <p>
+                Статикалық әдістер объектінің деректеріне тәуелсіз жұмыс істейді. Мысалы, <code>Math.Sqrt()</code> немесе <code>Console.WriteLine()</code> — бұлар статикалық әдістер. Оларды қолдану үшін <i>Math</i> немесе <i>Console</i> объектісін жасамаймыз.
+            </p>
+
+            <div class="static-box">
+                <b>Ереже:</b> Статикалық әдістің ішінде статикалық емес (instance) айнымалыларды қолдануға болмайды. Себебі статикалық әдіс шақырылғанда, объектінің әлі жоқ болуы мүмкін.
+            </div>
+
+            <h2>4. Статикалық кластар</h2>
+            <p>
+                Егер класс <code>static</code> деп жарияланса, одан мүлдем объект жасауға болмайды (new қолданылмайды). Мұндай кластың барлық мүшелері де міндетті түрде статикалық болуы керек. Бұл көмекші құралдар (Utility classes) үшін өте ыңғайлы.
+            </p>
+
+            <h2>5. Статикалық конструктор</h2>
+            <p>
+                Статикалық конструктор бағдарламада класс бірінші рет қолданылғанда <b>бір-ақ рет</b> орындалады. Оның қолжетімділік модификаторы (public/private) және параметрлері болмайды. Ол көбінесе статикалық деректерді алғашқы рет баптау (initialization) үшін керек.
+            </p>
+
+             <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice8.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

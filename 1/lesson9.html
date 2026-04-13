@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қателер және Debug - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .error-card {
+            border-left: 5px solid #ef4444;
+            background: #fef2f2;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        .debug-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .step-num {
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson9.html" class="tab active">Теория</a>
+                <a href="./practice9.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory" style="background: #fee2e2; color: #ef4444;">🐞 ДЕБАГГИНГ</div>
+            <h1 class="theory-title">9. Қателер және Debug негіздері</h1>
+            
+            <div class="theory-text">
+                <h3>1. Қателерден қорықпаңыз!</h3>
+                <p>Бағдарламалау әлемінде қате жіберу — бұл қалыпты жағдай. Тіпті тәжірибелі мамандардың кодында да қателер (багтар) кездеседі. Ең бастысы — оларды тани білу және түзете алу. C# тілінде қателер негізгі үш түрге бөлінеді:</p>
+
+                <div class="error-card">
+                    <strong>Синтаксистік қателер:</strong> Тілдің жазу ережелерінің бұзылуы (мысалы, нүктелі үтірді ұмыту). Мұндай қателерді Visual Studio бірден қызылмен сызып көрсетеді.
+                </div>
+                <div class="error-card" style="border-left-color: #f59e0b; background: #fffbeb;">
+                    <strong>Логикалық қателер:</strong> Бағдарлама жұмыс істейді, бірақ нәтижесі қате (мысалы, сандарды қосудың орнына азайтып жіберу). Бұл ең қиын табылатын қате түрі.
+                </div>
+                <div class="error-card" style="border-left-color: #3b82f6; background: #eff6ff;">
+                    <strong>Runtime қателер:</strong> Бағдарлама орындалу барысында пайда болатын қателер (мысалы, санды 0-ге бөлу немесе массивтің жоқ индексіне жүгіну).
+                </div>
+
+                
+
+                <h3>2. Debugging (Дебаггинг) дегеніміз не?</h3>
+                <p><strong>Debugging</strong> — бұл бағдарламадағы қателерді іздеу және жою процесі. Visual Studio сияқты заманауи орталар бұл үшін өте қуатты құралдарды ұсынады. Олар бағдарламаны қадам-қадаммен орындап, әр сәтте айнымалылардың ішінде не болып жатқанын көруге мүмкіндік береді.</p>
+
+                <h3>3. Негізгі Debug құралдары</h3>
+                <div class="debug-step">
+                    <div class="step-num">1</div>
+                    <div>
+                        <strong>Breakpoint (Тоқтау нүктесі):</strong> Кодтың сол жақ жиегін басу арқылы қойылады (қызыл нүкте). Бағдарлама сол жерге жеткенде тоқтайды.
+                    </div>
+                </div>
+                <div class="debug-step">
+                    <div class="step-num">2</div>
+                    <div>
+                        <strong>Step Over (F10):</strong> Кодты бір жолдан келесі жолға бір-бірлеп жылжыту.
+                    </div>
+                </div>
+                <div class="debug-step">
+                    <div class="step-num">3</div>
+                    <div>
+                        <strong>Watch Window:</strong> Айнымалылардың мәнін нақты уақытта бақылап отыруға арналған терезе.
+                    </div>
+                </div>
+
+                <h3>4. Try-Catch конструкциясы</h3>
+                <p>Runtime қателерден сақтану үшін C# тілінде <code>try-catch</code> блогы қолданылады. Бұл бағдарламаның қате кезінде "өшіп" қалмай, оны мәдени түрде өңдеуіне көмектеседі.</p>
+
+                <div class="code-block">
+                    try {<br>
+                    &nbsp;&nbsp;int a = 10;<br>
+                    &nbsp;&nbsp;int b = 0;<br>
+                    &nbsp;&nbsp;Console.WriteLine(a / b);<br>
+                    }<br>
+                    catch (DivideByZeroException ex) {<br>
+                    &nbsp;&nbsp;Console.WriteLine("Қате: Санды нөлге бөлуге болмайды!");<br>
+                    }
+                </div>
+
+                
+
+                <h3>5. Бағдарламашының кеңесі</h3>
+                <p>Қате пайда болғанда әрқашан <strong>Error List</strong> терезесін мұқият оқыңыз. Онда қатенің не екені және ол кодтың қай жолында орналасқаны нақты жазылады. Сондай-ақ, күрделі логиканы жазбас бұрын, оны кішігірім бөліктерге бөліп, әрқайсысын жеке тексеріп отыру әдетін қалыптастырыңыз.</p>
+
+                <p>Қорытындылай келе, қателермен жұмыс істеу — бұл тәжірибе. Неғұрлым көп қате тапсаңыз, соғұрлым шеберлігіңіз арта түседі. Осымен "C# Негіздері" модулінің теориялық бөлімі аяқталды! Енді барлық біліміңізді практикада сынап көруге дайынсыз ба?</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract9.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нәтиже - Exception Handling | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+
+<body class="bg-light" style="font-family: 'Montserrat', sans-serif; background-color: #f8fafc; margin: 0; overflow-x: hidden;">
+
+     <header style="background: white; border-bottom: 1px solid #e2e8f0; padding: 15px 0;">
+        <div class="header-container" style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: #1e293b; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon" style="background: #7c3aed; color: white; padding: 5px 10px; border-radius: 8px; font-family: monospace;">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu" style="display: flex; gap: 25px;">
+                <a href="../index.html" class="nav-link" style="text-decoration: none; color: #64748b;">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active" style="text-decoration: none; color: #7c3aed; font-weight: 700;">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module4.html" class="back-to-list">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 25px; display: flex; gap: 10px; background: #f1f5f9; padding: 5px; border-radius: 15px; width: fit-content;">
+                <a href="./9.html" class="tab ">Теория</a>
+                <a href="./99.html" class="tab ">Практика</a>
+                <a href="./9999.html" class="tab active">Нәтиже</a>
+            </div>
+        </div>
+
+    <div class="content-card"
+        style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 550px; background: white; border-radius: 40px; box-shadow: 0 25px 50px rgba(0,0,0,0.06); margin-top: 20px; padding: 50px; border-top: 12px solid #6d28d9; position: relative;">
+
+        <!-- Салтанатты фон эффекти -->
+        <div id="status-icon" style="background: #f3f4f6; width: 140px; height: 140px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 30px; transition: 0.8s transform cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+            <span id="emoji" style="font-size: 80px;">🎯</span>
+        </div>
+
+        <h1 id="percentDisplay" style="font-size: 100px; font-weight: 900; margin: 0; color: #1e293b; letter-spacing: -4px;">0%</h1>
+        <p id="scoreDisplay" style="font-size: 22px; font-weight: 700; color: #64748b; margin-top: 10px; letter-spacing: 2px;">
+            ҰПАЙ: 0 / 10
+        </p>
+        
+        <p id="feedbackText" style="font-size: 19px; color: #64748b; margin-top: 20px; font-weight: 500; max-width: 550px; line-height: 1.6;">
+            Exception Handling сабағы мен модуль қорытындысы есептелуде...
+        </p>
+
+        <div id="actionButtons" style="display: flex; gap: 15px; margin-top: 50px; flex-wrap: wrap; justify-content: center; opacity: 0; transition: 1s ease-in-out;">
+            <a href="./9prac.html" 
+                style="padding: 18px 35px; border: 2px solid #e2e8f0; border-radius: 50px; text-decoration: none; font-weight: 800; color: #1e293b; background: white;">
+                🔄 ҚАЙТАЛАУ
+            </a>
+           <a href="./final4.html" 
+                    style="padding: 20px 45px; text-decoration: none; background: #7c3aed; color: white; border-radius: 50px; font-weight: 800; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3); transition: 0.3s;">
+                    МОДУЛЬДІ АЯҚТАУ <span style="font-size: 20px;">🏁</span>
+                </a>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Сақталған ұпайды алу (LocalStorage-дан)
+    const score = parseInt(localStorage.getItem('csharp_m3_s9_score')) || 0;
+    const total = 10;
+    const percent = (score / total) * 100;
+
+    const percentElement = document.getElementById('percentDisplay');
+    const scoreElement = document.getElementById('scoreDisplay');
+    const emojiElement = document.getElementById('emoji');
+    const feedback = document.getElementById('feedbackText');
+    const buttons = document.getElementById('actionButtons');
+    const statusIcon = document.getElementById('status-icon');
+
+    // Проценттің өсу анимациясы
+    let current = 0;
+    const timer = setInterval(() => {
+        if (current >= percent) {
+            clearInterval(timer);
+            showFinalEffects();
+        } else {
+            current++;
+            percentElement.innerText = current + "%";
+        }
+    }, 25);
+
+    function showFinalEffects() {
+        buttons.style.opacity = "1";
+        scoreElement.innerText = "ҰПАЙ: " + score + " / " + total;
+
+        if (percent >= 80) {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#6d28d9', '#4f46e5', '#10b981']
+            });
+            emojiElement.innerText = "🎓";
+            statusIcon.style.background = "#ede9fe";
+            statusIcon.style.transform = "scale(1.1) rotate(5deg)";
+            feedback.innerText = "Керемет! Сіз  тақырыбты толық меңгеріп, модульді сәтті аяқтадыңыз. Енді бағдарламаларыңыз кез келген қателікке төзімді болады!";
+        } else if (percent >= 50) {
+            emojiElement.innerText = "📈";
+            statusIcon.style.background = "#f0f9ff";
+            feedback.innerText = "Жақсы нәтиже. Сіз қателерді қалай өңдеу керектігін білесіз, бірақ кейбір тұстарды қайталаған артық етпейді.";
+        } else {
+            emojiElement.innerText = "⚠️";
+            statusIcon.style.background = "#fff1f2";
+            feedback.innerText = "Бұл тақырып сәл қиындық тудырған сияқты. Бағдарламаның құлауының алдын алу үшін REST API жасау блогын тереңірек оқып шығуды ұсынамыз.";
+            document.getElementById('finishBtn').style.opacity = "0.5";
+        }
+    }
+
+    function finishModule() {
+        if (percent < 50) {
+            alert("Модульді аяқтау үшін кем дегенде 50% жинауыңыз керек.");
+            return;
+        }
+        
+        // Модульдің аяқталғанын сақтау
+        localStorage.setItem('csharp_module3_completed', 'true');
+        
+        // Арнайы эффект
+        confetti({
+            particleCount: 200,
+            spread: 160,
+            origin: { y: 0.6 }
+        });
+
+        setTimeout(() => {
+            window.location.href = "../modules.html";
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>

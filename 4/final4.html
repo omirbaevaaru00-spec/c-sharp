@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-ші Модуль Аяқталды! | C# Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* 4-ші модуль үшін кәсіби Backend стилі: қою көк және терең градиент */
+            background: radial-gradient(circle at bottom left, #0f172a 0%, #1e1b4b 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+            color: white;
+        }
+
+        .finish-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 60px 50px;
+            border-radius: 60px;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.5), 0 0 80px rgba(99, 102, 241, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(100px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .icon-box {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 40px;
+            font-size: 60px;
+            color: white;
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.4);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 20px 50px rgba(99, 102, 241, 0.4); }
+            100% { transform: scale(1.05); box-shadow: 0 20px 70px rgba(6, 182, 212, 0.6); }
+        }
+
+        .badge-module {
+            background: rgba(6, 182, 212, 0.15);
+            color: #22d3ee;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            display: inline-block;
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 900;
+            color: #f8fafc;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        p {
+            font-size: 18px;
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 45px;
+        }
+
+        .code-snippet {
+            font-family: 'Fira Code', monospace;
+            background: rgba(15, 23, 42, 0.5);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #38bdf8;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .primary-btn {
+            background: #6366f1;
+            color: white;
+            padding: 22px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 18px;
+            transition: all 0.4s;
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .primary-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.4);
+        }
+
+        .secondary-btn {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            color: #22d3ee;
+        }
+
+        /* Backend стиліндегі матрицалық конфетти */
+        .confetti {
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="finish-card">
+        <div class="badge-module">Module 4: Professional Backend</div>
+        <div class="icon-box">🌐</div>
+        <h1>BACKEND ШЕБЕРІ!</h1>
+        <div class="code-snippet">Status: 200 OK | Module_Completed: true</div>
+        <p>Құттықтаймыз! Сіз ең күрделі кезең — <strong>Windows, Web және деректер қорымен жұмыс істейтін кәсіби қосымшалар жасау</strong> технологияларын бағындырдыңыз. Енді сіз нағыз кәсіби деңгейдегі серверлік қосымшалар құра аласыз!</p>
+        
+        <div class="btn-container">
+            <a href="../index.html" class="primary-btn">Басты бетке қайту→</a>
+    </div>
+
+    <script>
+        // Кибер-конфетти (көгілдір және неон түстер)
+        const colors = ['#06b6d4', '#6366f1', '#38bdf8', '#22d3ee', '#818cf8'];
+        for(let i=0; i<80; i++) {
+            let div = document.createElement('div');
+            div.className = 'confetti';
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.top = -50 + 'px';
+            div.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            let duration = Math.random() * 2 + 2;
+            let delay = Math.random() * 4;
+            div.style.animation = `rain ${duration}s ${delay}s linear infinite`;
+            
+            document.body.appendChild(div);
+        }
+
+        // Жаңбыр стиліндегі анимация
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rain {
+                to {
+                    transform: translateY(110vh);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Автоматты түрде аяқтау статусын сақтау
+        localStorage.setItem('csharp_module4_completed', 'true');
+    </script>
+
+</body>
+</html>

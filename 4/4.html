@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-сабақ: MVC архитектурасы | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: #334155;
+            background-color: #f8fafc;
+            margin: 0;
+        }
+
+        .theory-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .theory-card {
+            background: white;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+            margin-bottom: 40px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #7c3aed;
+            padding: 25px;
+            border-radius: 0 15px 15px 0;
+            margin: 30px 0;
+        }
+
+        .code-window {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 20px;
+            font-family: 'Consolas', monospace;
+            position: relative;
+            margin: 35px 0;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .code-window::before {
+            content: "Controller Example";
+            position: absolute;
+            top: 0;
+            right: 20px;
+            background: #334155;
+            padding: 2px 10px;
+            font-size: 12px;
+            border-radius: 0 0 8px 8px;
+            color: #94a3b8;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-top: 50px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .keyword { color: #ff79c6; }
+        .type { color: #8be9fd; }
+        .method { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+        .string { color: #f1fa8c; }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .concept-item {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .concept-item:hover {
+            border-color: #7c3aed;
+            background: white;
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.05);
+        }
+
+        .concept-item b {
+            color: #7c3aed;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .tab {
+            padding: 10px 25px;
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .next-btn:hover {
+            background: #6d28d9 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+        }
+
+        .mvc-flow {
+            background: #7c3aed;
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+   <header style="background: white; border-bottom: 1px solid #e2e8f0; padding: 15px 0;">
+        <div class="header-container" style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: #1e293b; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon" style="background: #7c3aed; color: white; padding: 5px 10px; border-radius: 8px; font-family: monospace;">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu" style="display: flex; gap: 25px;">
+                <a href="../index.html" class="nav-link" style="text-decoration: none; color: #64748b;">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active" style="text-decoration: none; color: #7c3aed; font-weight: 700;">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module4.html" class="back-to-list">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 25px; display: flex; gap: 10px; background: #f1f5f9; padding: 5px; border-radius: 15px; width: fit-content;">
+                <a href="./4.html" class="tab active">Теория</a>
+                <a href="./44.html" class="tab">Практика</a>
+                <a href="./4444.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+        <div class="theory-card">
+            <h1 style="font-size: 42px; font-weight: 900; color: #1e293b; margin-bottom: 15px; letter-spacing: -1.5px;">MVC архитектурасы</h1>
+            <p style="font-size: 20px; color: #64748b; margin-bottom: 30px;">Model-View-Controller: Күрделі жүйелерді реттеу өнері</p>
+
+            <h2>MVC деген не?</h2>
+            <p>
+                <b>MVC (Model-View-Controller)</b> — бұл қосымшаны үш негізгі бөлікке бөлуге арналған архитектуралық паттерн. Бұл кодты реттеуге, оңай өзгертуге және тестілеуге мүмкіндік береді.
+            </p>
+
+            <div class="mvc-flow">
+                USER → CONTROLLER → MODEL → CONTROLLER → VIEW → USER
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <b>Model (Модель)</b>
+                    Деректер және логика бөлімі. Деректер қорымен жұмыс істейді және нысандарды сипаттайды.
+                </div>
+                <div class="concept-item">
+                    <b>View (Көрініс)</b>
+                    Интерфейс бөлімі (HTML/Razor). Пайдаланушы көретін визуалды бөлік.
+                </div>
+            </div>
+
+            <h2>1. Компоненттердің рөлі</h2>
+            <p>Әр бөліктің өз міндеті бар:</p>
+            <ul>
+                <li><b>Controller (Контроллер):</b> "Дирижер" сияқты. Сұраныстарды қабылдайды, Модельден деректерді сұрайды және оны Көрініске (View) жібереді.</li>
+                <li><b>Model:</b> Мысалы, <code>User</code> классы. Оның аты, жасы, email-ы сияқты қасиеттері болады.</li>
+                <li><b>View:</b> Пайдаланушыға деректерді әдемі кесте немесе тізім түрінде көрсетеді.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <b>Негізгі ереже:</b> View ешқашан тікелей деректер қорымен сөйлеспеуі керек. Ол тек Контроллер берген деректі көрсетеді.
+            </div>
+
+            <h2>2. Контроллер коды</h2>
+            <p>
+                ASP.NET Core-да контроллер <code>Controller</code> классынан мұрагерлік алады:
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">public class</span> <span class="type">UserController</span> : <span class="type">Controller</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public</span> <span class="type">IActionResult</span> <span class="method">Profile</span>(<span class="keyword">int</span> id)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// 1. Модельден дерек алу</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">var</span> user = _repository.<span class="method">GetUserById</span>(id);<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// 2. Деректі View-ға жіберу</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="method">View</span>(user);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+
+            <h2>3. Razor View Engine</h2>
+            <p>
+                <b>Razor</b> — бұл HTML ішіне C# кодын жазуға мүмкіндік беретін қозғалтқыш. Файлдардың кеңейтілімі <code>.cshtml</code> болады.
+            </p>
+
+            <div class="code-window" style="background: #1e293b;">
+                <span class="comment">@* Бұл Razor көрінісі *@</span><br>
+                <span class="keyword">@model</span> <span class="type">User</span><br><br>
+                <span class="xml-tag">&lt;h1&gt;</span>Профиль: <span class="keyword">@Model.Name</span><span class="xml-tag">&lt;/h1&gt;</span><br>
+                <span class="xml-tag">&lt;p&gt;</span>Email: <span class="keyword">@Model.Email</span><span class="xml-tag">&lt;/p&gt;</span>
+            </div>
+
+            <h2>MVC артықшылықтары</h2>
+            <table style="width: 100%; border-collapse: collapse; margin: 25px 0; background: white; border-radius: 15px; overflow: hidden;">
+                <tr style="background: #f1f5f9; text-align: left;">
+                    <th style="padding: 15px; border-bottom: 2px solid #e2e8f0;">Артықшылығы</th>
+                    <th style="padding: 15px; border-bottom: 2px solid #e2e8f0;">Сипаттамасы</th>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Бөлектеу</b></td>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">Дизайнер мен әзірлеуші бір-біріне кедергі келтірмейді.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Қайта қолдану</b></td>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">Бір Модельді бірнеше View-да қолдануға болады.</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;"><b>Тестілеу</b></td>
+                    <td style="padding: 15px; border-bottom: 1px solid #f1f5f9;">Контроллер логикасын интерфейссіз-ақ тексеру оңай.</td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 60px; border-top: 1px solid #f1f5f9; padding-top: 40px; display: flex; justify-content: flex-end;">
+                <a href="./44.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 18px 45px; border-radius: 50px; text-decoration: none; font-weight: 800; transition: 0.3s; display: flex; align-items: center; gap: 15px;">
+                    ПРАКТИКАҒА ӨТУ <span style="font-size: 22px;">→</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

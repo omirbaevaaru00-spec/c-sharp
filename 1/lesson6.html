@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Циклдер - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .important-note {
+            border-left: 5px solid #ef4444;
+            background: #fef2f2;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .cycle-type {
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+        }
+        .highlight-blue { color: #3b82f6; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson6.html" class="tab active">Теория</a>
+                <a href="./practice6.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory" style="background: #fee2e2; color: #ef4444;">♻️ ҚАЙТАЛАУ</div>
+            <h1 class="theory-title">6. Циклдер (Loops)</h1>
+            
+            <div class="theory-text">
+                <h3>1. Цикл дегеніміз не?</h3>
+                <p>Егер сізге экранға "Сәлем" сөзін 100 рет шығару керек болса, 100 жол код жазу өте тиімсіз болар еді. <strong>Циклдер</strong> — белгілі бір шарт орындалғанша бір код блогын қайта-қайта орындауға мүмкіндік беретін құрылымдар. Олар деректерді өңдеуде, тізімдермен жұмыс істеуде және ойын логикасында (мысалы, ойын кадрларын жаңарту) шешуші рөл атқарады.</p>
+
+                
+
+[Image of loop execution flow chart]
+
+
+                <h3>2. For циклі</h3>
+                <p><span class="highlight-blue">For</span> циклі қайталану саны алдын ала белгілі болғанда қолданылады. Ол үш бөліктен тұрады: айнымалыны инициализациялау, шарт және қадам (инкремент).</p>
+
+                <div class="code-block">
+                    // 0-ден 4-ке дейінгі сандарды шығару<br>
+                    for (int i = 0; i < 5; i++) {<br>
+                    &nbsp;&nbsp;Console.WriteLine("Қайталану нөмірі: " + i);<br>
+                    }
+                </div>
+
+                <h3>3. While циклі</h3>
+                <p><span class="highlight-blue">While</span> циклі шарт орындалып тұрғанша жұмыс істей береді. Мұнда қайталану саны белгісіз болуы мүмкін. Егер шарт басында-ақ қате болса, цикл бірде-бір рет орындалмайды.</p>
+
+                <div class="code-block" style="background: #0f172a;">
+                    int count = 1;<br>
+                    while (count <= 3) {<br>
+                    &nbsp;&nbsp;Console.WriteLine("Қадам: " + count);<br>
+                    &nbsp;&nbsp;count++; // Бұл жол болмаса, цикл шексіз болады!<br>
+                    }
+                </div>
+
+                <h3>4. Do-While циклі</h3>
+                <p>Бұл циклдің <code>while</code>-дан айырмашылығы — ол шартты соңында тексереді. Сондықтан цикл ішіндегі код <strong>кем дегенде бір рет</strong> орындалады.</p>
+
+                <div class="important-note">
+                    Сақ болыңыз! Егер циклдің шарты ешқашан жалған (false) болмаса, "Шексіз цикл" пайда болады. Бұл бағдарламаның қатып қалуына немесе жадтың толуына әкеледі.
+                </div>
+
+                <h3>5. Break және Continue операторлары</h3>
+                <p>Циклдің жұмысын басқару үшін екі арнайы команда қолданылады:</p>
+                <ul>
+                    <li><strong>Break:</strong> Циклді дереу тоқтатады және одан шығып кетеді.</li>
+                    <li><strong>Continue:</strong> Циклдің ағымдағы қадамын өткізіп жіберіп, келесі қадамға бірден көшеді.</li>
+                </ul>
+
+                
+
+                <div class="code-block">
+                    for (int i = 1; i <= 10; i++) {<br>
+                    &nbsp;&nbsp;if (i == 5) continue; // 5 санын аттап өтеді<br>
+                    &nbsp;&nbsp;if (i == 8) break;    // 8-ге жеткенде тоқтайды<br>
+                    &nbsp;&nbsp;Console.WriteLine(i);<br>
+                    }
+                </div>
+
+                <h3>Қорытынды</h3>
+                <p>Циклдер — бағдарламашының уақытын үнемдейтін қуатты құрал. <code>for</code> циклі нақты сандар үшін, <code>while</code> белгісіз жағдайлар үшін, ал <code>do-while</code> кодты міндетті түрде бір рет іске қосу керек болғанда қолданылады. Осы құралдарды меңгеру арқылы сіз үлкен көлемдегі деректермен оңай жұмыс істей аласыз.</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract6.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

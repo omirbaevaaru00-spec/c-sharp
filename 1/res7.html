@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нәтиже - Бағдарлама құрылымы</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-light">
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson7.html" class="tab">Теория</a>
+                <a href="./pract7.html" class="tab">Практика</a>
+                <a href="./res7.html" class="tab active">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="content-card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; border-radius: 35px; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            <div style="background: #fef9c3; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <span style="font-size: 40px;">🏆</span>
+            </div>
+            <h1 id="percentText" style="font-size: 80px; font-weight: 900; margin: 0; color: #1e293b;">0%</h1>
+            <p id="scoreText" style="font-size: 18px; font-weight: 700; color: #64748b; margin-top: 10px; letter-spacing: 1px;">ЖАЛПЫ ҰПАЙ: 0 / 10</p>
+
+            <div style="display: flex; gap: 15px; margin-top: 40px;">
+                <a href="./pract7.html" style="padding: 15px 35px; border: 2px solid #e2e8f0; border-radius: 50px; text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: bold; color: #1e293b;">🔄 ҚАЙТАЛАУ</a>
+                <a href="./lesson8.html" style="padding: 15px 35px; text-decoration: none; background: #7c3aed; color: white; border-radius: 50px; font-weight: bold; display: flex; align-items: center; gap: 8px;">КЕЛЕСІ ТАҚЫРЫП ✔️</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const score = localStorage.getItem('csharp_score_7') || 0;
+        document.getElementById('percentText').innerText = (score * 10) + "%";
+        document.getElementById('scoreText').innerText = "ЖАЛПЫ ҰПАЙ: " + score + " / 10";
+    </script>
+</body>
+</html>

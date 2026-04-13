@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нәтиже - C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson1.html" class="tab">Теория</a>
+                <a href="./practice1.html" class="tab">Практика</a>
+                <a href="./result1.html" class="tab active">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="content-card"
+            style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px;">
+
+            <div
+                style="background: #fef9c3; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                <span style="font-size: 40px;">🏆</span>
+            </div>
+
+            <h1 style="font-size: 80px; font-weight: 900; margin: 0; color: #1e293b;">0%</h1>
+            <p style="font-size: 18px; font-weight: 700; color: #64748b; margin-top: 10px; letter-spacing: 1px;">
+                ЖАЛПЫ ҰПАЙ: 0 / 10
+            </p>
+
+            <div style="display: flex; gap: 15px; margin-top: 40px;">
+                <a href="./practice1.html" class="tab"
+                    style="padding: 15px 35px; border: 2px solid #e2e8f0; border-radius: 50px; text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: bold; color: #1e293b;">
+                    🔄 ҚАЙТАЛАУ
+                </a>
+                <a href="./lesson2.html" class="next-btn"
+                    style="padding: 15px 35px; text-decoration: none; background: #7c3aed; color: white; border-radius: 50px; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+                    КЕЛЕСІ ТАҚЫРЫП <span style="font-size: 18px;">✔️</span>
+                </a>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Сақталған мәліметтерді оқимыз
+        const finalScore = localStorage.getItem('csharp_score') || 0;
+        const finalPercent = localStorage.getItem('csharp_percent') || 0;
+
+        // Суреттегідей элементтерді тауып, мәндерін ауыстырамыз
+        const percentElement = document.querySelector('h1'); // 0% тұрған жер
+        const scoreTextElement = document.querySelector('p'); // ЖАЛПЫ ҰПАЙ тұрған жер
+
+        if (percentElement) percentElement.innerText = finalPercent + "%";
+        if (scoreTextElement) scoreTextElement.innerText = "ЖАЛПЫ ҰПАЙ: " + finalScore + " / 10";
+    </script>
+
+</body>
+
+</html>

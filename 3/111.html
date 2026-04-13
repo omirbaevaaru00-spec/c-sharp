@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-сабақ: List және ArrayList | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .theory-card {
+            background: white;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+            margin-bottom: 40px;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #7c3aed;
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin: 25px 0;
+        }
+
+        .code-window {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 20px;
+            font-family: 'Consolas', monospace;
+            position: relative;
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+
+        .code-window::before {
+            content: "C# Code";
+            position: absolute;
+            top: 0;
+            right: 20px;
+            background: #334155;
+            padding: 2px 10px;
+            font-size: 12px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-top: 40px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .keyword { color: #ff79c6; }
+        .type { color: #8be9fd; }
+        .method { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+        .string { color: #f1fa8c; }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .concept-item {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .concept-item b {
+            color: #7c3aed;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .comparison-table th { background: #f8fafc; padding: 12px; text-align: left; border-bottom: 2px solid #e2e8f0; }
+        .comparison-table td { padding: 12px; border-bottom: 1px solid #f1f5f9; }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module3.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./111.html" class="tab active">Теория</a>
+                <a href="./1prac.html" class="tab">Практика</a>
+                <a href="./11res.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b; margin-bottom: 10px;">Динамикалық тізімдер: List және ArrayList</h1>
+            <p style="font-size: 18px; color: #64748b;">Мәліметтер жиынтығын тиімді басқару жолдары</p>
+
+            <h2>Кіріспе: Неге қарапайым массив жеткіліксіз?</h2>
+            <p>
+                Бірінші модульде біз массивтермен (Array) жұмыс істеуді үйрендік. Массивтің басты ерекшелігі — оның өлшемі жарияланған сәтте белгіленеді және оны өзгерту мүмкін емес. Мысалы, 5 элементтік массив жасасаңыз, оған 6-шы элементті сыйдыра алмайсыз. Нақты өмірде деректер саны үнемі өзгеріп отырады: интернет-дүкендегі тауарлар тізімі, ойындағы жаулар саны немесе чаттағы хабарламалар. Мұндай жағдайда бізге <b>динамикалық коллекциялар</b> көмекке келеді.
+            </p>
+
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <b>ArrayList</b>
+                    Ескі стильдегі коллекция. Кез келген типтегі деректерді (int, string, объектілер) араластырып сақтай береді. System.Collections кеңістігінде орналасқан.
+                </div>
+                <div class="concept-item">
+                    <b>List&lt;T&gt;</b>
+                    Қазіргі заманғы "алтын стандарт". Нақты бір типпен (мысалы, тек сандар немесе тек мәтін) жұмыс істейтін жалпыланған (Generic) тізім.
+                </div>
+            </div>
+
+            <h2>1. ArrayList және Boxing мәселесі</h2>
+            <p>
+                ArrayList барлық деректі <code>object</code> типінде сақтайды. Бұл бағдарламаның өнімділігіне кері әсер етеді, себебі <b>Boxing</b> және <b>Unboxing</b> процестері жүреді.
+            </p>
+            <div class="highlight-box">
+                <b>Boxing:</b> Мәндік типті (Value Type, мысалы <code>int</code>) сілтемелік типке (Reference Type, <code>object</code>) айналдыру. Бұл жадыны көп жұмсайтын процесс.
+            </div>
+
+            <div class="code-window">
+                <span class="keyword">using</span> System.Collections;<br><br>
+                <span class="type">ArrayList</span> myData = <span class="keyword">new</span> <span class="type">ArrayList</span>();<br>
+                myData.<span class="method">Add</span>(10); <span class="comment">// Boxing орындалады</span><br>
+                myData.<span class="method">Add</span>(<span class="string">"C#"</span>); <br>
+                <br>
+                <span class="keyword">int</span> number = (<span class="keyword">int</span>)myData[0]; <span class="comment">// Unboxing (қауіпті, қате кетуі мүмкін)</span>
+            </div>
+
+            <h2>2. List&lt;T&gt; — Типтік қауіпсіздік</h2>
+            <p>
+                <code>List&lt;T&gt;</code> қолданғанда біз тізімнің қандай деректермен жұмыс істейтінін алдын ала көрсетеміз. Бұл бағдарламаның жылдамдығын арттырып, қателерді код жазу кезінде анықтауға мүмкіндік береді.
+            </p>
+            
+            
+
+            <div class="code-window">
+                <span class="type">List&lt;string&gt;</span> students = <span class="keyword">new</span> <span class="type">List&lt;string&gt;</span>();<br>
+                students.<span class="method">Add</span>(<span class="string">"Айбек"</span>);<br>
+                students.<span class="method">Add</span>(<span class="string">"Диана"</span>);<br><br>
+                <span class="comment">// Тізімнің ұзындығын білу</span><br>
+                <span class="keyword">int</span> count = students.Count;<br><br>
+                <span class="comment">// Элементті өшіру</span><br>
+                students.<span class="method">Remove</span>(<span class="string">"Айбек"</span>);
+            </div>
+
+            <h2>3. Capacity және Count айырмашылығы</h2>
+            <p>
+                List ішкі массивін басқару үшін екі қасиетті қолданады. Бұл динамикалық массивтің қалай өсетінін түсіну үшін маңызды:
+            </p>
+            <ul>
+                <li><b>Count:</b> Тізімде қазіргі сәтте нақты неше элемент бар екенін көрсетеді.</li>
+                <li><b>Capacity:</b> Ішкі массивтің жалпы сыйымдылығы. Орын толған сайын Capacity автоматты түрде 2 есеге артып отырады (4, 8, 16...).</li>
+            </ul>
+
+            <h2>Салыстыру кестесі</h2>
+            <table class="comparison-table">
+                <tr>
+                    <th>Қасиеті</th>
+                    <th>ArrayList</th>
+                    <th>List&lt;T&gt;</th>
+                </tr>
+                <tr>
+                    <td>Деректер типі</td>
+                    <td>Кез келген (object)</td>
+                    <td>Нақты бір тип</td>
+                </tr>
+                <tr>
+                    <td>Өнімділік</td>
+                    <td>Төмен (Boxing себебінен)</td>
+                    <td>Жоғары (Ең жылдам)</td>
+                </tr>
+                <tr>
+                    <td>Қауіпсіздік</td>
+                    <td>Төмен (Типтер шатасуы мүмкін)</td>
+                    <td>Жоғары (Compile-time check)</td>
+                </tr>
+            </table>
+
+            <h2>Қорытынды</h2>
+            <p>
+                Заманауи C# әлемінде 99% жағдайда <code>List&lt;T&gt;</code> қолданылады. Ол массивтің жылдамдығы мен динамикалық өсу мүмкіндігін біріктіреді. ArrayList-ті тек ескі жобаларды қолдау кезінде кездестіруіңіз мүмкін. Динамикалық тізімдерді меңгеру — келесі сабақтардағы Dictionary мен файлдармен жұмыс істеудің негізі болып табылады.
+            </p>
+
+            <div style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./1prac.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

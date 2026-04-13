@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9-сабақ: Enum және Struct | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.8; color: #334155; }
+        .theory-card { background: white; padding: 50px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        .code-window { background: #282c34; color: #abb2bf; padding: 25px; border-radius: 20px; font-family: 'Consolas', monospace; margin: 30px 0; border-left: 5px solid #61afef; overflow-x: auto; }
+        .info-box { background: #f0f9ff; border-radius: 20px; padding: 25px; margin: 30px 0; border: 1px solid #bae6fd; }
+        h2 { color: #1e293b; margin-top: 40px; font-weight: 800; border-left: 4px solid #61afef; padding-left: 15px; }
+        .keyword { color: #c678dd; } .type { color: #e5c07b; } .method { color: #61afef; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./lesson9.html" class="tab active">Теория</a>
+                <a href="./practice9.html" class="tab">Практика</a>
+                <a href="./result9.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b;">Enum және Struct</h1>
+            <p style="font-size: 18px; color: #64748b;">Арнайы деректер типтерін құру</p>
+
+            <h2>1. Enum (Тізімдеу) деген не?</h2>
+            <p>
+                <b>Enum</b> (enumeration) — бұл атауы бар константалар жиынтығынан тұратын арнайы тип. Ол кодты оқуды жеңілдетеді. Мысалы, апта күндерін 0, 1, 2 деп санмен емес, Monday, Tuesday деп атаумен қолдануға мүмкіндік береді.
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">enum</span> <span class="type">Level</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Low,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Medium,<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;High<br>
+                }<br><br>
+                <span class="type">Level</span> myVar = <span class="type">Level</span>.Medium;
+            </div>
+
+            <h2>2. Struct (Құрылым) деген не?</h2>
+            <p>
+                <b>Struct</b> — бұл кластарға ұқсас, бірақ жадыда басқаша сақталатын деректер типі. Класс — <i>reference type</i> (сілтемелі тип), ал Struct — <i>value type</i> (мәндік тип). Құрылымдар шағын деректерді (мысалы, координаталар немесе түстер) сақтау үшін өте тиімді.
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">struct</span> <span class="type">Point</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public int</span> X;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public int</span> Y;<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public</span> <span class="type">Point</span>(<span class="keyword">int</span> x, <span class="keyword">int</span> y) { X = x; Y = y; }<br>
+                }
+            </div>
+
+            <h2>3. Class пен Struct айырмашылығы</h2>
+            <div class="info-box">
+                <ul>
+                    <li><b>Жады:</b> Struct "Stack"-те сақталады (тез), Class "Heap"-те сақталады.</li>
+                    <li><b>Мұрагерлік:</b> Struct мұрагерлік ала алмайды.</li>
+                    <li><b>Көшіру:</b> Struct-ты басқа айнымалыға бергенде, оның көшірмесі жасалады. Class-ты бергенде, тек сілтемесі беріледі.</li>
+                </ul>
+            </div>
+
+            <h2>4. Қашан қайсысын қолдану керек?</h2>
+            <p>
+                Егер деректер жиынтығы кішкентай (16 байттан аз), қарапайым және мұрагерлікті қажет етпесе — <b>Struct</b> таңдаңыз. Қалған барлық жағдайда <b>Class</b> қолданған дұрыс.
+            </p>
+
+              <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice9.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

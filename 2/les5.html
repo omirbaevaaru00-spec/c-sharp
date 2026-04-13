@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-сабақ: Полиморфизм | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.8; color: #334155; }
+        .theory-card { background: white; padding: 50px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        .code-window { background: #1e293b; color: #f8fafc; padding: 25px; border-radius: 20px; font-family: 'Consolas', monospace; margin: 30px 0; border-left: 5px solid #f59e0b; overflow-x: auto; }
+        .highlight-box { background: #fffbeb; border-radius: 20px; padding: 25px; margin: 30px 0; border: 1px solid #fef3c7; }
+        h2 { color: #1e293b; margin-top: 40px; font-weight: 800; border-left: 4px solid #f59e0b; padding-left: 15px; }
+        .keyword { color: #f472b6; } .type { color: #60a5fa; } .method { color: #4ade80; } .comment { color: #94a3b8; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./lesson5.html" class="tab active">Теория</a>
+                <a href="./practice5.html" class="tab">Практика</a>
+                <a href="./result5.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b;">Полиморфизм</h1>
+            <p style="font-size: 18px; color: #64748b;">Бір интерфейс — көптеген іске асырулар</p>
+
+            <h2>1. Полиморфизм деген не?</h2>
+            <p>
+                <b>Полиморфизм</b> грек тілінен аударғанда "көп түрлілік" (poly - көп, morph - түр) дегенді білдіреді. Бағдарламалауда бұл — бірдей атаулы әдістердің әртүрлі объектілерде әртүрлі жұмыс істеу қабілеті. 
+                Мысалы, "Дыбыс шығар" деген команда берілсе, ит "Арсылдайды", ал мысық "Мияулайды". Команда біреу, бірақ нәтиже әртүрлі.
+            </p>
+
+            
+
+            <h2>2. Әдістерді қайта анықтау (Method Overriding)</h2>
+            <p>
+                Полиморфизмді жүзеге асыру үшін бізге мұрагерлік және екі маңызды кілт сөз керек:
+            </p>
+            <ul>
+                <li><code>virtual</code>: Ата-аналық кластағы әдісті "болашақта өзгертуге болады" деп белгілейді.</li>
+                <li><code>override</code>: Мұрагер класта ата-анасынан келген әдісті жаңадан, өзгертіп жазу үшін қолданылады.</li>
+            </ul>
+
+            <div class="code-window">
+                <span class="keyword">class</span> <span class="type">Animal</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public virtual void</span> <span class="method">MakeSound</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="string">"Жануар дыбыс шығарады"</span>);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }<br><br>
+                <span class="keyword">class</span> <span class="type">Dog</span> : <span class="type">Animal</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public override void</span> <span class="method">MakeSound</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="string">"Арсыл! Арсыл!"</span>);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+
+            <h2>3. Полиморфизмнің күші неде?</h2>
+            <p>
+                Полиморфизмнің ең басты артықшылығы — сіз нақты қандай объектімен жұмыс істеп жатқаныңызды білмесеңіз де, оның әдісін шақыра аласыз. Біз ата-аналық типтегі айнымалыға мұрагер объектіні меншіктей аламыз.
+            </p>
+
+            <div class="highlight-box">
+                <b>Мысал:</b> Сізде жануарлар тізімі (List&lt;Animal&gt;) бар делік. Ішінде ит те, мысық та, ат та бар. Сіз циклмен әрқайсысына <code>MakeSound()</code> десеңіз болды, С# автоматты түрде иттің арсылдағанын, мысықтың мияулағанын қамтамасыз етеді.
+            </div>
+
+            <h2>4. Compile-time vs Runtime Polymorphism</h2>
+            <p>Полиморфизм екіге бөлінеді:</p>
+            <ol>
+                <li><b>Статикалық (Compile-time):</b> Бұл — әдістерді қайта жүктеу (Method Overloading). Бір класта аты бірдей, бірақ параметрлері әртүрлі әдістер.</li>
+                <li><b>Динамикалық (Runtime):</b> Бұл — біз қарастырып жатқан <code>virtual</code> және <code>override</code> арқылы жасалатын процесс.</li>
+            </ol>
+
+            <h2>5. Неге бұл маңызды?</h2>
+            <p>
+                Полиморфизм кодты икемді (flexible) етеді. Егер болашақта бағдарламаңызға жаңа жануар түрін (мысалы, "Сиыр") қоссаңыз, сізге негізгі логиканы өзгертудің қажеті жоқ. Тек жаңа класс жазып, әдісті <code>override</code> етсеңіз жеткілікті. 
+                Бұл бағдарламалаудағы <b>Open/Closed</b> принципіне сәйкес келеді: код кеңейту үшін ашық, бірақ өзгерту үшін жабық болуы тиіс.
+            </p>
+
+            <p style="margin-top: 30px;">
+                Қорытындылай келе, полиморфизм — бұл күрделі жүйелерді басқарудың құралы. Ол бізге нақтылықтан қашып, жалпылама ұғымдармен жұмыс істеуге мүмкіндік береді.
+            </p>
+
+             <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice5.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

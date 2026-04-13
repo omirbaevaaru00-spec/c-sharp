@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модуль 4: Қолданбалы C# және Практика - C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="module-view-container">
+        <a href="../modules.html" class="back-link">← Модульдерге қайту</a>
+        
+        <div class="module-banner dark-cyan-gradient">
+            <h1>МОДУЛЬ 4: ҚОЛДАНБАЛЫ C# ЖӘНЕ ПРАКТИКА</h1>
+            <p>Windows, Web және деректер қорымен жұмыс істейтін кәсіби қосымшалар жасау.</p>
+        </div>
+
+        <div class="lesson-items-stack">
+            <!-- Сабақ 1 -->
+            <a href="./1.html" class="lesson-row">
+                <div class="lesson-number">1</div>
+                <div class="lesson-info">Windows Forms негіздері</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 2 -->
+            <a href="./2.html" class="lesson-row">
+                <div class="lesson-number">2</div>
+                <div class="lesson-info">WPF негіздері</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 3 -->
+            <a href="./3.html" class="lesson-row">
+                <div class="lesson-number">3</div>
+                <div class="lesson-info">ASP.NET кіріспе</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 4 -->
+            <a href="./4.html" class="lesson-row">
+                <div class="lesson-number">4</div>
+                <div class="lesson-info">MVC архитектурасы</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 5 -->
+            <a href="./5.html" class="lesson-row">
+                <div class="lesson-number">5</div>
+                <div class="lesson-info">Деректер қоры (SQL + C#)</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 6 -->
+            <a href="./6.html" class="lesson-row">
+                <div class="lesson-number">6</div>
+                <div class="lesson-info">Entity Framework</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 7 -->
+            <a href="./7.html" class="lesson-row">
+                <div class="lesson-number">7</div>
+                <div class="lesson-info">Асинхронды бағдарламалау</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 8 -->
+            <a href="./8.html" class="lesson-row">
+                <div class="lesson-number">8</div>
+                <div class="lesson-info">REST API жасау</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+
+            <!-- Сабақ 9 -->
+            <a href="./9.html" class="lesson-row">
+                <div class="lesson-number">9</div>
+                <div class="lesson-info">Қорытынды жоба</div>
+                <div class="lesson-play-icon">▶</div>
+            </a>
+        </div>
+    </main>
+
+    <style>
+        /* Модуль 4 үшін ерекше градиент (Қанық көк-жасыл) */
+        .dark-cyan-gradient {
+            background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+            color: white;
+        }
+
+        /* 3-ші модульдегідей стильдерді сақтау */
+        .module-view-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #7c3aed;
+        }
+
+        .module-banner {
+            padding: 60px 40px;
+            border-radius: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(8, 145, 178, 0.15);
+        }
+
+        .module-banner h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .module-banner p {
+            font-size: 18px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .lesson-items-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .lesson-row {
+            background: white;
+            text-decoration: none !important;
+            display: flex;
+            align-items: center;
+            padding: 24px 32px;
+            border-radius: 24px;
+            transition: 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .lesson-row:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-color: #0891b2;
+        }
+
+        .lesson-number {
+            background: #f1f5f9;
+            color: #94a3b8;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-weight: 800;
+            margin-right: 24px;
+            font-size: 14px;
+        }
+
+        .lesson-info {
+            flex-grow: 1;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .lesson-play-icon {
+            color: #cbd5e1;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .lesson-row:hover .lesson-play-icon {
+            color: #0891b2;
+            transform: scale(1.2);
+        }
+    </style>
+
+</body>
+</html>

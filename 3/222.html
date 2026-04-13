@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-сабақ: Dictionary - Сөздіктер жиынтығы | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.8;
+            color: #1e293b;
+            background-color: #f8fafc;
+        }
+
+        .theory-card {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+            margin-bottom: 40px;
+            border-top: 10px solid #7c3aed; /* Purple Accent */
+        }
+
+        .highlight-box {
+            background: #f5f3ff;
+            border-left: 5px solid #7c3aed;
+            padding: 25px;
+            border-radius: 0 20px 20px 0;
+            margin: 30px 0;
+            color: #4c1d95;
+        }
+
+        .code-window {
+            background: #0f172a; /* Deep Navy */
+            color: #e2e8f0;
+            padding: 30px;
+            border-radius: 25px;
+            font-family: 'Consolas', monospace;
+            position: relative;
+            margin: 30px 0;
+            overflow-x: auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .code-window::before {
+            content: "C# SOURCE";
+            position: absolute;
+            top: 0;
+            right: 30px;
+            background: #7c3aed;
+            padding: 4px 12px;
+            font-size: 10px;
+            border-radius: 0 0 10px 10px;
+            color: white;
+            font-weight: 700;
+        }
+
+        h1 { color: #0f172a; font-weight: 900; }
+        h2 {
+            color: #0f172a;
+            margin-top: 40px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .keyword { color: #ff79c6; }
+        .type { color: #8be9fd; }
+        .method { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+        .string { color: #f1fa8c; }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .concept-item {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 25px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .concept-item:hover {
+            border-color: #7c3aed;
+            transform: translateY(-5px);
+        }
+
+        .concept-item b {
+            color: #7c3aed;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .tab { 
+            padding: 10px 25px; 
+            text-decoration: none; 
+            color: #64748b; 
+            font-weight: 600; 
+            border-radius: 15px; 
+        }
+        
+        .tab.active { 
+            background: #9c9ea2; 
+            color: white; 
+        }
+
+        .next-btn {
+            background: #7c3aed;
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(124, 58, 237, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+   <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module3.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./222.html" class="tab active">Теория</a>
+                <a href="./2prac.html" class="tab">Практика</a>
+                <a href="./22res.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 42px; margin-bottom: 10px;">Dictionary: Кілт және Мән</h1>
+            <p style="font-size: 20px; color: #64748b;">Мәліметтерді қас қағым сәтте іздеп табу өнері</p>
+
+            <h2>Кіріспе: Сөздіктер не үшін қажет?</h2>
+            <p>
+                Өткен сабақта біз <b>List</b>-пен таныстық. Тізімде элементтер индекс бойынша сақталады (0, 1, 2...). Бірақ елестетіп көріңіз, сізде 1 миллион қолданушы бар және сізге "user123" логині бойынша оның деректерін табу керек. Егер <b>List</b> қолдансаңыз, сізге бүкіл тізімді басынан аяғына дейін аралап шығу керек болады. Бұл өте баяу.
+            </p>
+            <p>
+                Мұндай жағдайда бізге <b>Dictionary&lt;TKey, TValue&gt;</b> (Сөздік) көмекке келеді. Ол нақты өмірдегі сөздіктер сияқты жұмыс істейді: сіз сөзді (кілт) білесіз және оның мағынасын (мән) бірден табасыз.
+            </p>
+
+            
+
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <b>Кілт (Key)</b>
+                    Бірегей (unique) идентификатор. Ол қайталанбауы тиіс. Мысалы: ЖСН, Email, Студент ID-і.
+                </div>
+                <div class="concept-item">
+                    <b>Мән (Value)</b>
+                    Осы кілтке сәйкес келетін кез келген дерек. Ол қайталануы мүмкін.
+                </div>
+            </div>
+
+            <h2>1. Сөздікті жариялау және элемент қосу</h2>
+            <p>
+                Сөздікті жариялағанда біз екі типті көрсетеміз: біріншісі — кілттің типі, екіншісі — мәннің типі.
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">using</span> System.Collections.Generic;<br><br>
+                <span class="comment">// Dictionary&lt;Кілт_типі, Мән_типі&gt;</span><br>
+                <span class="type">Dictionary&lt;string, string&gt;</span> countries = <span class="keyword">new</span> <span class="type">Dictionary&lt;string, string&gt;</span>();<br><br>
+                <span class="comment">// Элемент қосу</span><br>
+                countries.<span class="method">Add</span>(<span class="string">"KZ"</span>, <span class="string">"Қазақстан"</span>);<br>
+                countries.<span class="method">Add</span>(<span class="string">"US"</span>, <span class="string">"АҚШ"</span>);<br>
+                countries[<span class="string">"UK"</span>] = <span class="string">"Ұлыбритания"</span>; <span class="comment">// Тағы бір жолы</span>
+            </div>
+
+            <div class="highlight-box">
+                <b>Маңызды:</b> Егер сіз бұрыннан бар кілтпен жаңа элемент қосуға тырыссаңыз (Add әдісі арқылы), бағдарлама қате (Exception) береді. Сондықтан кілттің бірегейлігін қадағалау қажет.
+            </div>
+
+            <h2>2. Мәліметтерді алу және тексеру</h2>
+            <p>
+                Сөздіктен мәліметті алу үшін оның кілтін шаршы жақшаның ішіне жазамыз. Бұл массивтегі индекс сияқты көрінгенімен, мұнда біз сан емес, өз кілтімізді қолданамыз.
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">string</span> countryName = countries[<span class="string">"KZ"</span>]; <br>
+                Console.<span class="method">WriteLine</span>(countryName); <span class="comment">// Нәтиже: Қазақстан</span><br><br>
+                <span class="comment">// Кілттің бар-жоғын тексеру</span><br>
+                <span class="keyword">if</span> (countries.<span class="method">ContainsKey</span>(<span class="string">"FR"</span>)) {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Console.<span class="method">WriteLine</span>(countries[<span class="string">"FR"</span>]);<br>
+                }
+            </div>
+
+            <h2>3. Хэш-таблица механизмі</h2>
+            <p>
+                Dictionary неге соншалықты жылдам? Оның астында <b>Hash Table</b> деректер құрылымы жатыр. Сіз кілт бергенде, жүйе оны <b>GetHashCode()</b> функциясы арқылы арнайы санға (хэш) айналдырады. Бұл сан компьютерге жадының қай жерінде дерек сақталғанын бірден көрсетеді.
+            </p>
+            <p>
+                Осының арқасында, іздеу жылдамдығы әрқашан <b>O(1)</b> болып қалады.
+            </p>
+
+            <h2>4. Сөздікті циклмен аралау</h2>
+            <p>
+                Сөздікті <code>foreach</code> арқылы айналып шығу үшін <b>KeyValuePair</b> құрылымын қолданамыз.
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">foreach</span> (<span class="keyword">var</span> item <span class="keyword">in</span> countries)<br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;Console.<span class="method">WriteLine</span>(<span class="string">$"Код: {item.Key}, Мемлекет: {item.Value}"</span>);<br>
+                }
+            </div>
+
+            <div style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 40px; text-align: right;">
+                <a href="./2prac.html" class="next-btn">ПРАКТИКАҒА ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

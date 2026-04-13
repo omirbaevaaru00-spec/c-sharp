@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-сабақ: Мұрагерлік | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.8; color: #334155; }
+        .theory-card { background: white; padding: 50px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        .code-window { background: #1e293b; color: #f8fafc; padding: 25px; border-radius: 20px; font-family: 'Consolas', monospace; margin: 30px 0; border-left: 5px solid #3b82f6; }
+        .info-box { background: #eff6ff; border-radius: 20px; padding: 25px; margin: 30px 0; border: 1px solid #bfdbfe; }
+        h2 { color: #1e293b; margin-top: 40px; font-weight: 800; }
+        .keyword { color: #f472b6; } .type { color: #60a5fa; } .method { color: #4ade80; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./lesson4.html" class="tab active">Теория</a>
+                <a href="./practice4.html" class="tab">Практика</a>
+                <a href="./result4.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b;">Мұрагерлік (Inheritance)</h1>
+            <p style="font-size: 18px; color: #64748b;">Кодты қайталамау және иерархия құру өнері</p>
+
+            <h2>1. Мұрагерлік деген не?</h2>
+            <p>
+                <b>Мұрагерлік</b> — бір кластың (туынды класс) екінші кластың (негізгі класс) барлық қасиеттері мен әдістерін өзіне қабылдау механизмі. Бұл биологиядағы баланың ата-анасынан белгілі бір қасиеттерді алуына ұқсайды.
+                C# тілінде мұрагерлік <code>:</code> (қос нүкте) таңбасы арқылы жүзеге асады.
+            </p>
+
+            
+
+            <h2>2. Негізгі және Туынды кластар</h2>
+            <ul>
+                <li><b>Base Class (Ата-аналық класс):</b> Өз қасиеттерін беретін класс.</li>
+                <li><b>Derived Class (Мұрагер класс):</b> Ата-анасының қасиеттерін алатын және оны толықтыратын класс.</li>
+            </ul>
+
+            <div class="code-window">
+                <span class="keyword">class</span> <span class="type">Animal</span> <span class="comment">// Ата-аналық класс</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public string</span> Name { <span class="keyword">get</span>; <span class="keyword">set</span>; }<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public void</span> Eat() => Console.WriteLine(<span class="string">"Тамақ жеп жатыр..."</span>);<br>
+                }<br><br>
+                <span class="keyword">class</span> <span class="type">Dog</span> : <span class="type">Animal</span> <span class="comment">// Мұрагерлік</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public void</span> Bark() => Console.WriteLine(<span class="string">"Арсылдап жатыр!"</span>);<br>
+                }
+            </div>
+
+            <h2>3. base кілтсөзі</h2>
+            <p>
+                Егер мұрагер кластың ішінде ата-аналық кластың конструкторын немесе әдісін шақыру керек болса, біз <code>base</code> кілтсөзін қолданамыз. Бұл "дәл қазіргі объектінің ата-анасына жүгіну" дегенді білдіреді.
+            </p>
+
+            <div class="info-box">
+                <b>Маңызды:</b> C# тілінде бір класс тек <b>бір ғана</b> ата-анадан мұрагерлік ала алады (көптік мұрагерлікке рұқсат жоқ). Бірақ иерархия шексіз бола береді: А -> Б -> В.
+            </div>
+
+            <h2>4. Protected модификаторы</h2>
+            <p>
+                Біз бұған дейін <code>private</code> және <code>public</code> туралы білдік. Мұрагерлікте <code>protected</code> модификаторы маңызды рөл атқарады. 
+                <code>protected</code> болып жарияланған айнымалы сыртқа жабық, бірақ <b>мұрагер кластар үшін ашық</b> болады.
+            </p>
+
+            <h2>5. Неге мұрагерлік керек?</h2>
+            <p>
+                Елестетіп көріңіз, сізде "Жеңіл көлік", "Жүк көлігі" және "Мотоцикл" деген кластар бар. Олардың барлығында "Қозғалтқышты оталдыру" әдісі және "Жылдамдық" қасиеті болуы керек. 
+                Әр класта бұл кодты қайталап жазғанша, біреуін "Көлік" (Vehicle) деген ата-аналық класс етіп жасап, қалғандарын содан таратқан әлдеқайда тиімді. Бұл бағдарламаның көлемін азайтып, қателерді жөндеуді оңайлатады.
+            </p>
+
+            <p style="margin-top: 30px;">
+                Осылайша, мұрагерлік — бұл "Is-A" (бұл - сол) қатынасын орнатады. Мысалы, Ит (Dog) — бұл Жануар (Animal).
+            </p>
+
+             <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice4.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шартты операторлар - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .important-note {
+            border-left: 5px solid #f59e0b;
+            background: #fffbeb;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .logic-step {
+            margin: 15px 0;
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson5.html" class="tab active">Теория</a>
+                <a href="./practice5.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory" style="background: #fef3c7; color: #d97706;">🤔 ШЕШІМ ҚАБЫЛДАУ</div>
+            <h1 class="theory-title">5. Шартты операторлар (if, else, switch)</h1>
+            
+            <div class="theory-text">
+                <h3>1. Шартты оператордың рөлі</h3>
+                <p>Бағдарламалау тек сызықтық әрекеттерден тұрмайды. Шнайы өмірдегідей, код белгілі бір жағдайларға байланысты әртүрлі бағытта жүруі керек. Мысалы, егер пайдаланушының жасы 18-ден асқан болса, оған сайтқа кіруге рұқсат беру, әйтпесе шектеу қою. Осы таңдау процесін C# тілінде <strong>шартты операторлар</strong> атқарады.</p>
+
+                
+
+                <h3>2. If және Else құрылымы</h3>
+                <p><code>if</code> операторы жақша ішіндегі шартты тексереді. Егер шарт <strong>true</strong> (ақиқат) болса, оның блогындағы код орындалады. Егер шарт орындалмаса, <code>else</code> блогы іске қосылады.</p>
+
+                <div class="code-block">
+                    int score = 85;<br><br>
+                    if (score >= 50) {<br>
+                    &nbsp;&nbsp;Console.WriteLine("Сіз емтиханнан өттіңіз!");<br>
+                    }<br>
+                    else {<br>
+                    &nbsp;&nbsp;Console.WriteLine("Өкінішке орай, балл жетпеді.");<br>
+                    }
+                </div>
+
+                <h3>3. Else If — Көпсатылы тексеру</h3>
+                <p>Кейде бізге тек екі таңдау емес, бірнеше шартты тексеру қажет болады. Мұндай жағдайда <code>else if</code> конструкциясын қолданамыз. Ол бірінші шарт қате болған жағдайда келесі нақты шартты тексеруге мүмкіндік береді.</p>
+
+                <div class="important-note">
+                    Назар аударыңыз: Бағдарлама шарттарды жоғарыдан төмен қарай тексереді. Бірінші дұрыс табылған шарт орындалған соң, қалғандары ескерілмейді.
+                </div>
+
+                <div class="code-block" style="background: #0f172a;">
+                    int temp = 25;<br><br>
+                    if (temp > 30) Console.WriteLine("Күн ыстық");<br>
+                    else if (temp > 15) Console.WriteLine("Күн жылы");<br>
+                    else Console.WriteLine("Күн суық");
+                </div>
+
+                <h3>4. Тернарлық оператор</h3>
+                <p>Қарапайым <code>if-else</code> жазуын қысқарту үшін C# тілінде арнайы <code>? :</code> операторы бар. Ол бір жолға сыятын шағын тексерулер үшін өте ыңғайлы.</p>
+                <p>Құрылымы: <code>айнымалы = (шарт) ? мән1 : мән2;</code></p>
+
+                <h3>5. Switch операторы</h3>
+                <p>Егер бір айнымалының көптеген нақты мәндерін тексеру керек болса (мысалы, апта күндері немесе мәзір таңдау), <code>switch</code> операторы <code>if-else</code>-ге қарағанда әлдеқайда жинақы көрінеді.</p>
+
+                
+
+                <div class="code-block">
+                    int day = 3;<br>
+                    switch (day) {<br>
+                    &nbsp;&nbsp;case 1: Console.WriteLine("Дүйсенбі"); break;<br>
+                    &nbsp;&nbsp;case 2: Console.WriteLine("Сейсенбі"); break;<br>
+                    &nbsp;&nbsp;case 3: Console.WriteLine("Сәрсенбі"); break;<br>
+                    &nbsp;&nbsp;default: Console.WriteLine("Белгісіз күн"); break;<br>
+                    }
+                </div>
+
+                <p>Қорытындылай келе, шартты операторлар бағдарламаға "икемділік" береді. Олардың көмегімен сіз пайдаланушының енгізген деректеріне бейімделетін ақылды жүйелер құра аласыз.</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract5.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

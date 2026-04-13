@@ -1,0 +1,116 @@
+
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бағдарламаның құрылымы - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .theory-content { line-height: 1.8; font-size: 1.1rem; color: #334155; }
+        .code-panel {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 20px;
+            font-family: 'Fira Code', monospace;
+            margin: 20px 0;
+            border-left: 5px solid #3b82f6;
+        }
+        .structure-box {
+            background: #eff6ff;
+            border-left: 5px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 15px 15px 0;
+        }
+        .highlight { color: #3b82f6; font-weight: 700; }
+    </style>
+</head>
+<body class="bg-light">
+
+     <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="./index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="./index.html" class="nav-link">🏠 Басты</a>
+                <a href="./modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+            <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">←Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson2.html" class="tab active">Теория</a>
+                <a href="./pract2.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+
+        <div class="content-card" style="padding: 50px; border-radius: 40px; background: white;">
+            <div class="badge-theory" style="background: #dbeafe; color: #3b82f6; display: inline-block; padding: 5px 15px; border-radius: 10px; font-weight: 700; margin-bottom: 20px;">🏗️ ТЕОРИЯ</div>
+            <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 30px;">2. C# бағдарламасының құрылымы</h1>
+
+            <div class="theory-content">
+                <p>Кез келген тілде сөйлемес бұрын, оның грамматикасын білу керек болса, C# тілінде код жазбас бұрын оның архитектурасын түсінуіңіз қажет. C# — бұл <strong>қатаң иерархиялық</strong> тіл. Бұл дегеніміз, әрбір код бөлігі өз орнында болуы тиіс. Егер сіз кодты бейберекет жазсаңыз, компилятор оны түсінбейді.</p>
+
+                <h3>1. Атаулар кеңістігі (Namespaces)</h3>
+                <p>Ең жоғарғы деңгейде <span class="highlight">namespace</span> (атаулар кеңістігі) тұрады. Оны үлкен папка немесе кітапхана ретінде елестетуге болады. Ол кодты логикалық топтарға жинайды және атаулардың қайталануына жол бермейді. Мәселен, бағдарлама басында жазылатын <code>using System;</code> директивасы — бұл Microsoft жасап қойған стандартты құралдарды (мысалы, Консоль) қолдануға рұқсат сұрау.</p>
+
+                <h3>2. Класс (Class)</h3>
+                <p>C# тілінде кодтың барлығы <span class="highlight">class</span> ішінде жазылады. Класс — бұл бағдарламаның негізгі құрылыс блогы. Кез келген функция немесе айнымалы кластан тыс өмір сүре алмайды. Бұл — объектіге бағытталған бағдарламалаудың (ОББ) басты талабы.</p>
+
+                
+
+                <h3>3. Main әдісі — Бағдарламаның "жүрегі"</h3>
+                <p>Бағдарламаны іске қосқанда, компьютер "Жұмысты қай жерден бастаймын?" деп сұрайды. Ол үшін C# тілінде арнайы <span class="highlight">static void Main()</span> әдісі қарастырылған. Бұл — бағдарламаның кіру нүктесі (Entry Point). Егер бұл әдіс болмаса, бағдарламаңыз жай ғана орындалмайтын мәтін болып қала береді.</p>
+
+                <div class="code-panel">
+                    using System; // Стандартты кітапхананы қосу<br><br>
+                    namespace MyFirstApp // Бағдарламаның аты<br>
+                    {<br>
+                    &nbsp;&nbsp;class Program // Код сақталатын контейнер<br>
+                    &nbsp;&nbsp;{<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;static void Main(string[] args) // Бастау нүктесі<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine("Сәлем, Әлем!"); // Әрекет<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+
+                <h3>4. Синтаксистік ережелер</h3>
+                <p>C# тілінде қатал сақталуы тиіс бірнеше ереже бар:</p>
+                <ul class="structure-box">
+                    <li><strong>Нүктелі үтір (;):</strong> Әрбір команданың соңына қойылады. Бұл компиляторға "мына бұйрық аяқталды" деген белгі.</li>
+                    <li><strong>Жүйелі жақшалар { }:</strong> Блоктардың басы мен соңын білдіреді (кластың іші, әдістің іші).</li>
+                    <li><strong>Регистрге сезімталдық:</strong> C# үшін <code>Main</code> мен <code>main</code> — екі бөлек сөз. Командаларды жазғанда бас әріп пен кіші әріпті шатастырмау маңызды.</li>
+                </ul>
+
+                <h3>5. Түсіндірмелер (Comments)</h3>
+                <p>Кодтың ішіне өзіңіз немесе басқа бағдарламашылар үшін түсініктеме жазып кетуге болады. Оларды компилятор оқымайды:</p>
+                <ul>
+                    <li><code>//</code> — бір жолдық түсініктеме.</li>
+                    <li><code>/* ... */</code> — көп жолдық түсініктеме.</li>
+                </ul>
+
+                <p>Қорытындылай келе, C# бағдарламасы — бұл сыртқы кітапханаларды қосудан басталатын, арнайы атаулар кеңістігінде орналасқан және міндетті түрде Main әдісінен басталатын логикалық тізбек. Осы құрылымды түсіну сізге болашақта күрделі жобаларды оңай басқаруға мүмкіндік береді.</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract2.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

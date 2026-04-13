@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C# тіліне кіріспе - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Видео мен презентация үшін қосымша стильдер */
+        .media-section {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .video-wrapper,
+        .presentation-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 қатынасы */
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-wrapper iframe,
+        .presentation-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .media-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+     <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="./index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="./index.html" class="nav-link">🏠 Басты</a>
+                <a href="./modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">←Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson1.html" class="tab active">Теория</a>
+                <a href="./practice1.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory">⚛️ ТЕОРИЯ</div>
+            <h1 class="theory-title">1. C# тіліне кіріспе</h1>
+
+            <div class="theory-text">
+                <p class="subtitle"><strong>C# (Си-шарп)</strong> — бұл Microsoft компаниясы 2000-жылдардың басында
+                    жасап шығарған, объектіге бағытталған заманауи бағдарламалау тілі.</p>
+
+                <p>Оның негізгі авторы — Андерс Хейлсберг. C# тілі C++ және Java тілдерінің ең жақсы қасиеттерін
+                    біріктіріп, бағдарламашыларға жоғары деңгейлі, қауіпсіз және қуатты құрал ретінде ұсынылды.</p>
+
+
+                <p style="margin-top: 30px;">C# тілі .NET платформасымен тығыз байланысты. .NET — бұл бағдарламаларды
+                    әзірлеуге және басқаруға
+                    арналған орта. C# көмегімен Windows қолданбаларын, ASP.NET арқылы веб-сайттарды, Unity
+                    қозғалтқышында ойындарды және .NET MAUI арқылы мобильді қосымшаларды жасауға болады.</p>
+
+                <p>Жұмыс істеу принципіне келсек, C# коды тікелей машиналық кодқа айналмайды. Алдымен ол CIL (Common
+                    Intermediate Language) деп аталатын аралық тілге компиляцияланады. Содан кейін оны CLR (Common
+                    Language Runtime) виртуальды машинасы орындап, нақты компьютердің процессоры түсінетін кодқа
+                    айналдырады. CLR-дің ең үлкен пайдасы — ол жадты автоматты түрде тазалайды (Garbage Collector).</p>
+
+                <div class="media-section">
+
+
+
+
+
+                    <div class="presentation-container">
+                        <div class="media-title">📊 Сабақ презентациясы</div>
+                        <div class="presentation-wrapper">
+                            <iframe src="./№0 Кіріспе.pdf" frameborder="0" width="960" height="569"
+                                allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card-action">
+                <a href="./practice1.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

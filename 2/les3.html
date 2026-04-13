@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3-сабақ: Инкапсуляция | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.8; color: #334155; }
+        .theory-card { background: white; padding: 50px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        .code-window { background: #0f172a; color: #e2e8f0; padding: 25px; border-radius: 20px; font-family: 'Consolas', monospace; position: relative; margin: 30px 0; overflow-x: auto; border-left: 5px solid #10b981; }
+        .warning-box { background: #fef2f2; border-left: 5px solid #ef4444; padding: 20px; border-radius: 15px; margin: 25px 0; }
+        h2 { color: #1e293b; margin-top: 45px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; font-weight: 800; }
+        .keyword { color: #ff79c6; } .type { color: #8be9fd; } .method { color: #50fa7b; } .comment { color: #6272a4; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Тізімге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./lesson3.html" class="tab active">Теория</a>
+                <a href="./practice3.html" class="tab">Практика</a>
+                <a href="./result3.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b; margin-bottom: 10px;">Инкапсуляция (Encapsulation)</h1>
+            <p style="font-size: 18px; color: #64748b;">Деректерді қорғау және қолжетімділікті басқару</p>
+
+            <h2>1. Инкапсуляция деген не?</h2>
+            <p>
+                <b>Инкапсуляция</b> — бұл объектінің ішкі күйін (деректерін) сыртқы әсерлерден қорғау және оған қол жеткізуді арнайы әдістер арқылы шектеу механизмі. Қарапайым тілмен айтқанда, бұл объектіні "капсулаға" салу. 
+                Мысалы, банкоматты алайық: сіз оның ішінде ақшаның қалай саналатынын немесе деректер базасына қалай сұраныс кететінін көрмейсіз. Сізге тек белгілі бір батырмалар (интерфейс) ғана қолжетімді.
+            </p>
+
+            
+
+            <h2>2. Қолжетімділік модификаторлары</h2>
+            <p>Инкапсуляцияны іске асыру үшін C# тілінде арнайы модификаторлар қолданылады:</p>
+            <ul>
+                <li><code>public</code>: Кодтың кез келген жерінен қолжетімді.</li>
+                <li><code>private</code>: Тек сол кластың ішінде ғана қолжетімді (үнсіз келісім бойынша барлық өрістер private болады).</li>
+                <li><code>protected</code>: Тек сол класта және одан туындаған (мұрагер) кластарда қолжетімді.</li>
+            </ul>
+
+            <div class="warning-box">
+                <b>Алтын ереже:</b> Кластың барлық өрістерін (айнымалыларын) <code>private</code> етіп сақтау — жақсы бағдарламалау мәдениетінің белгісі.
+            </div>
+
+            <h2>3. Қасиеттер (Properties): Get және Set</h2>
+            <p>
+                Егер біз өрістерді <code>private</code> жасасақ, оларға сырттан қалай мән береміз? Ол үшін <b>Қасиеттер (Properties)</b> қолданылады. Қасиеттер — бұл өріске мән жазу (set) және одан мән оқу (get) кезінде логикалық тексеріс жасауға мүмкіндік беретін "делдалдар".
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">class</span> <span class="type">BankAccount</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">private double</span> balance;<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public double</span> Balance<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">get</span> { <span class="keyword">return</span> balance; }<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">set</span> <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> (value >= 0) balance = value; <br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">else</span> Console.WriteLine(<span class="string">"Баланс теріс болмайды!"</span>);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+
+            <h2>4. Неге бұл маңызды?</h2>
+            <p>
+                Елестетіп көріңіз, егер <code>balance</code> өрісі <code>public</code> болса, кез келген бағдарламашы қателесіп оған -5000 деген мән беріп жіберуі мүмкін еді. Инкапсуляция мұндай қателіктерге жол бермейді. Ол деректердің <b>валидациясын</b> (дұрыстығын тексеруді) қамтамасыз етеді.
+            </p>
+
+            <h2>5. Автоматты қасиеттер (Auto-implemented Properties)</h2>
+            <p>
+                Егер сізге ешқандай қосымша логика (тексеріс) керек болмаса, C# тілінде қысқаша жазу түрі бар:
+            </p>
+            <div class="code-window">
+                <span class="keyword">public string</span> Name { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+            </div>
+            <p>
+                Бұл код фондық режимде автоматты түрде жасырын <code>private</code> өрісін жасайды.
+            </p>
+
+            <p style="margin-top: 30px;">
+                Қорытындылай келе, инкапсуляция бағдарламаның "қара жәшік" сияқты жұмыс істеуіне мүмкіндік береді. Пайдаланушы ішкі күрделілікті білмей-ақ, объектіні қауіпсіз басқара алады. Бұл бағдарламаны қолдауды және болашақта өзгертуді айтарлықтай жеңілдетеді.
+            </p>
+
+          
+            <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice3.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

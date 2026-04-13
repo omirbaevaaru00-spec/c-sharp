@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Операторлар - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .type-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .type-table th, .type-table td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+        .type-table th { background: #f8faff; }
+        .important-note {
+            border-left: 5px solid #10b981;
+            background: #f0fdf4;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        .operator-group {
+            margin-top: 30px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">← Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson4.html" class="tab active">Теория</a>
+                <a href="./practice4.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory" style="background: #dcfce7; color: #10b981;">⚡ ОПЕРАТОРЛАР</div>
+            <h1 class="theory-title">4. C# тіліндегі операторлар</h1>
+            
+            <div class="theory-text">
+                <h3>1. Оператор дегеніміз не?</h3>
+                <p>Бағдарламалауда <strong>оператор</strong> — бұл бір немесе бірнеше мәндермен (операндтармен) белгілі бір әрекетті орындауға арналған арнайы таңба немесе кілттік сөз. Егер айнымалыларды біз "зат есімдер" десек, операторларды "етістіктер" деп атауға болады. Олардың көмегімен біз сандарды қосамыз, мәндерді салыстырамыз және логикалық шешімдер қабылдаймыз.</p>
+
+                <div class="important-note">
+                    C# тілінде операторлар операндтар санына қарай бөлінеді:<br>
+                    • <strong>Унарлық:</strong> бір операндпен (мысалы: ++x)<br>
+                    • <strong>Бинарлық:</strong> екі операндпен (мысалы: x + y)<br>
+                    • <strong>Тернарлық:</strong> үш операндпен жұмыс істейді.
+                </div>
+
+                <h3>2. Арифметикалық операторлар</h3>
+                <p>Математикалық есептеулер жүргізуге арналған негізгі құралдар:</p>
+                
+                <table class="type-table">
+                    <thead>
+                        <tr>
+                            <th>Таңба</th>
+                            <th>Атауы</th>
+                            <th>Сипаттамасы</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>+</code>, <code>-</code></td>
+                            <td>Қосу, Азайту</td>
+                            <td>Сандарды қосады немесе айырмасын табады.</td>
+                        </tr>
+                        <tr>
+                            <td><code>*</code>, <code>/</code></td>
+                            <td>Көбейту, Бөлу</td>
+                            <td>Көбейтінді мен бөліндіні есептейді.</td>
+                        </tr>
+                        <tr>
+                            <td><code>%</code></td>
+                            <td>Қалдық</td>
+                            <td>Бөлу кезіндегі қалдықты қайтарады (10 % 3 = 1).</td>
+                        </tr>
+                        <tr>
+                            <td><code>++</code>, <code>--</code></td>
+                            <td>Инкремент/Декремент</td>
+                            <td>Мәнді 1-ге арттырады немесе азайтады.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>3. Салыстыру және Логикалық операторлар</h3>
+                <p>Бұл операторлар әрқашан <code>bool</code> (true немесе false) типіндегі нәтижені қайтарады. Олар шартты операторлар (if-else) мен циклдерде шешуші рөл атқарады.</p>
+                
+                <div class="operator-group">
+                    <h4>Салыстыру:</h4>
+                    <ul>
+                        <li><code>==</code> (Тең), <code>!=</code> (Тең емес)</li>
+                        <li><code>></code>, <code><</code>, <code>>=</code>, <code><=</code> (Үлкен, Кіші, Тең не үлкен/кіші)</li>
+                    </ul>
+                </div>
+
+                <div class="operator-group">
+                    <h4>Логикалық:</h4>
+                    <ul>
+                        <li><code>&&</code> (Және / AND): Екі шарт та дұрыс болса ғана <strong>true</strong>.</li>
+                        <li><code>||</code> (Немесе / OR): Кем дегенде бір шарт дұрыс болса <strong>true</strong>.</li>
+                        <li><code>!</code> (Емес / NOT): Мәнді қарама-қайшылыққа өзгертеді.</li>
+                    </ul>
+                </div>
+
+                <div class="code-block">
+                    int x = 10; <br>
+                    int y = 5; <br><br>
+                    // Арифметика және меншіктеу<br>
+                    x += y; // x енді 15-ке тең (x = x + y қысқаша түрі)<br><br>
+                    // Логикалық тексеру<br>
+                    bool result = (x > 10) && (y < 10); <br>
+                    Console.WriteLine(result); // Шығыс: True
+                </div>
+
+                <h3>4. Операторлардың басымдылығы</h3>
+                <p>Математикадағыдай, C# тілінде амалдардың орындалу реті бар. Мәселен, көбейту мен бөлу қосу мен азайтудан бұрын орындалады. Егер сізге белгілі бір амалды бірінші орындау керек болса, жақшаларды <code>( )</code> қолдануыңыз қажет. Бұл бағдарламаның логикалық қателерсіз жұмыс істеуіне кепілдік береді.</p>
+                
+                <p>Қорытындылай келе, операторлар — бұл деректерді қозғалысқа келтіретін күш. Оларды дұрыс үйлестіру арқылы сіз күрделі есептеулерді бір жол кодпен-ақ шеше аласыз.</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract4.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

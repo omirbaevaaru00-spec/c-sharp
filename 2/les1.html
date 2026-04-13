@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-сабақ: Класс және Объект | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: #334155;
+        }
+
+        .theory-card {
+            background: white;
+            padding: 50px;
+            border-radius: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+            margin-bottom: 40px;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #7c3aed;
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin: 25px 0;
+        }
+
+        .code-window {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 20px;
+            font-family: 'Consolas', monospace;
+            position: relative;
+            margin: 30px 0;
+            overflow-x: auto;
+        }
+
+        .code-window::before {
+            content: "C# Code";
+            position: absolute;
+            top: 0;
+            right: 20px;
+            background: #334155;
+            padding: 2px 10px;
+            font-size: 12px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-top: 40px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .keyword {
+            color: #ff79c6;
+        }
+
+        .type {
+            color: #8be9fd;
+        }
+
+        .method {
+            color: #50fa7b;
+        }
+
+        .comment {
+            color: #6272a4;
+            font-style: italic;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .concept-item {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .concept-item b {
+            color: #7c3aed;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html"
+                    style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list"
+                style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./les1.html" class="tab active">Теория</a>
+                <a href="./practice1.html" class="tab">Практика</a>
+                <a href="./result1.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b; margin-bottom: 10px;">Класс және Объект
+                негіздері</h1>
+            <p style="font-size: 18px; color: #64748b;">Объектіге бағытталған бағдарламалаудың (ООП) іргетасы</p>
+
+            <h2>Кіріспе: ООП деген не?</h2>
+            <p>
+                Объектіге бағытталған бағдарламалау (Object-Oriented Programming - ООП) — бұл бағдарламаны функциялардың
+                жиынтығы емес, бір-бірімен әрекеттесетін <b>объектілер</b> жиынтығы ретінде қарастыратын концепция.
+                Бірінші модульде біз процедуралық стильде (айнымалылар, шарттар, циклдер) жұмыс істедік. Ал екінші
+                модульде біз деректер мен функцияларды бір бүтін құрылымға — <b>Кластарға</b> біріктіруді үйренеміз.
+            </p>
+
+
+
+            <div class="concept-grid">
+                <div class="concept-item">
+                    <b>Класс (Class)</b>
+                    Бұл объектінің "сызбасы" (blueprint) немесе шаблоны. Ол болашақ объектінің қандай қасиеттері
+                    (деректер) мен әрекеттері (әдістер) болатынын анықтайды. Класс жадыдан орын алмайды.
+                </div>
+                <div class="concept-item">
+                    <b>Объект (Object)</b>
+                    Бұл кластың нақты бір данасы (instance). Класс сызба болса, объект сол сызба бойынша салынған үй.
+                    Объект жадыдан нақты орын алады және өзіндік мәндері болады.
+                </div>
+            </div>
+
+            <h2>Класты жариялау құрылымы</h2>
+            <p>
+                C# тілінде класс <code>class</code> кілтсөзі арқылы жарияланады. Класс ішіндегі айнымалыларды біз
+                <b>өрістер (fields)</b>, ал функцияларды <b>әдістер (methods)</b> деп атаймыз.
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">public class</span> <span class="type">Smartphone</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Өрістер (Properties/Fields)</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public string</span> brand;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public int</span> batteryCapacity;<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Әдіс (Action)</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public void</span> <span
+                    class="method">ShowSpecs</span>()<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="string">$"Бренд: {brand},
+                    Батарея: {batteryCapacity}mAh"</span>);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+
+            <h2>Объектіні құру және инициализациялау</h2>
+            <p>
+                Класс жарияланғаннан кейін, оны бағдарламада қолдану үшін объект жасау керек. Бұл процесс
+                <code>new</code> операторы арқылы жүзеге асады. Осы сәтте компьютер жадынан объект үшін арнайы орын
+                бөлінеді.
+            </p>
+
+            <div class="highlight-box">
+                <b>Есте сақтаңыз:</b> Класс атауы әдетте зат есім болады және ол бас әріптен басталуы керек (PascalCase
+                стандарты). Мысалы: <code>UserAccount</code>, <code>StudentProfile</code>, <code>BankAccount</code>.
+            </div>
+
+            <div class="code-window">
+                <span class="comment">// 1. Объектіні жариялау</span><br>
+                <span class="type">Smartphone</span> myPhone = <span class="keyword">new</span> <span
+                    class="type">Smartphone</span>();<br><br>
+                <span class="comment">// 2. Өрістерге мән беру (нүкте арқылы)</span><br>
+                myPhone.brand = <span class="string">"Samsung"</span>;<br>
+                myPhone.batteryCapacity = 5000;<br><br>
+                <span class="comment">// 3. Әдісті шақыру</span><br>
+                myPhone.<span class="method">ShowSpecs</span>();
+            </div>
+
+            <h2>Неге бұл маңызды?</h2>
+            <p>
+                Кластарды қолдану бағдарламаны <b>модульді</b> етеді. Елестетіп көріңіз, егер сізде 100 түрлі телефон
+                туралы дерек керек болса, 200 бөлек айнымалы жасағаннан көрі, бір <code>Smartphone</code> класын жасап,
+                одан 100 объект алу әлдеқайда оңай әрі тиімді. Бұл кодты қайта қолдануға (reusability) және оның
+                құрылымын оңай түсінуге мүмкіндік береді.
+            </p>
+            <p>
+                Келесі сабақтарда біз осы деректерді қалай қорғауды (Инкапсуляция) және объектілерді автоматты түрде
+                қалай бастапқы мәндермен толтыруды (Конструкторлар) үйренеміз.
+            </p>
+
+            <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice1.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

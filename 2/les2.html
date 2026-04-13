@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-сабақ: Конструкторлар | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; line-height: 1.8; color: #334155; }
+        .theory-card { background: white; padding: 50px; border-radius: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        .code-window { background: #0f172a; color: #e2e8f0; padding: 25px; border-radius: 20px; font-family: 'Consolas', monospace; position: relative; margin: 30px 0; overflow-x: auto; border-left: 5px solid #7c3aed; }
+        .important-note { background: #fff7ed; border: 1px dashed #f97316; padding: 25px; border-radius: 20px; margin: 30px 0; }
+        h2 { color: #1e293b; margin-top: 45px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; font-weight: 800; }
+        .keyword { color: #ff79c6; } .type { color: #8be9fd; } .method { color: #50fa7b; } .comment { color: #6272a4; } .string { color: #f1fa8c; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon">&lt;_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <div class="top-nav" style="margin-bottom: 30px;">
+            <a href="./module2.html" class="back-to-list" style="text-decoration: none; color: #64748b; font-weight: 600;">← Модульге қайту</a>
+            <div class="tabs" style="margin-top: 20px;">
+                <a href="./les2.html" class="tab active">Теория</a>
+                <a href="./practice2.html" class="tab">Практика</a>
+                <a href="./result2.html" class="tab">Нәтиже</a>
+            </div>
+        </div>
+
+        <div class="theory-card">
+            <h1 style="font-size: 36px; font-weight: 900; color: #1e293b; margin-bottom: 10px;">Конструкторлар (Constructors)</h1>
+            <p style="font-size: 18px; color: #64748b;">Объектіні "өмірге әкелу" және инициализациялау</p>
+
+            <h2>1. Конструктор дегеніміз не?</h2>
+            <p>
+                Біз алдыңғы сабақта объект жасағанда, алдымен бос объект құрып, содан кейін оның әрбір өрісіне (field) нүкте арқылы жеке-жеке мән берген болатынбыз. Бірақ бұл өте ыңғайсыз, әсіресе өрістер көп болса. 
+                <b>Конструктор</b> — бұл объект жасалған сәтте (яғни <code>new</code> операторы орындалғанда) автоматты түрде шақырылатын арнайы әдіс. Оның негізгі мақсаты — объектіні пайдалануға дайындау немесе оның айнымалыларына бастапқы мәндерді беру.
+            </p>
+
+            
+
+            <h2>2. Конструктордың ережелері</h2>
+            <p>Конструктордың кәдімгі әдістерден (метондардан) екі үлкен айырмашылығы бар:</p>
+            <ul>
+                <li>Конструктордың атауы <b>класс атауымен бірдей</b> болуы тиіс.</li>
+                <li>Конструктордың <b>қайтаратын типі (return type) болмайды</b> (тіпті <code>void</code> деп те жазылмайды).</li>
+            </ul>
+
+            <div class="code-window">
+                <span class="keyword">public class</span> <span class="type">Book</span><br>
+                {<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public string</span> title;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public string</span> author;<br><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">// Параметрлі конструктор</span><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public</span> <span class="method">Book</span>(<span class="keyword">string</span> t, <span class="keyword">string</span> a)<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;{<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;title = t;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;author = a;<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Console.WriteLine(<span class="string">"Кітап объектісі жасалды!"</span>);<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                }
+            </div>
+
+            <h2>3. Конструкторды пайдалану</h2>
+            <p>
+                Енді біз объектіні бір-ақ жолмен құра аламыз. Бұл кодты әлдеқайда таза әрі түсінікті етеді:
+            </p>
+            <div class="code-window">
+                <span class="comment">// Объект жасау кезінде бірден мәндерді береміз</span><br>
+                <span class="type">Book</span> myBook = <span class="keyword">new</span> <span class="type">Book</span>(<span class="string">"Абай жолы"</span>, <span class="string">"Мұхтар Әуезов"</span>);<br>
+                Console.WriteLine(myBook.title); <span class="comment">// Шығыс: Абай жолы</span>
+            </div>
+
+            <h2>4. "Үнсіз келісім бойынша" конструктор (Default Constructor)</h2>
+            <p>
+                Егер сіз өз класыңызда ешқандай конструктор жазбасаңыз, C# компиляторы автоматты түрде бос, параметрсіз конструктор қосады. Бірақ, егер сіз <b>кем дегенде бір</b> параметрлі конструктор жазсаңыз, автоматты конструктор жоғалып кетеді. Бұл дегеніміз, <code>new Book()</code> деп параметрсіз шақыру қате болады.
+            </p>
+
+            <div class="important-note">
+                <b>this кілтсөзі:</b> Егер конструктор параметрінің аты өрістің атымен бірдей болса (мысалы, <code>title = title</code>), шатасу туындайды. Ондайда "мынау осы кластың өрісі" деп көрсету үшін <code>this</code> қолданамыз: <br>
+                <code>this.title = title;</code>
+            </div>
+
+            <h2>5. Конструкторды қайта жүктеу (Overloading)</h2>
+            <p>
+                Бір класта бірнеше конструктор болуы мүмкін. Олар тек параметрлерінің санымен немесе типімен ерекшеленуі керек. Мысалы, біреуі тек атауын алатын, екіншісі атауын да, бағасын да алатын конструктор болуы мүмкін.
+            </p>
+
+            <div class="code-window">
+                <span class="keyword">public</span> <span class="method">Book</span>() { } <span class="comment">// Параметрсіз</span><br>
+                <span class="keyword">public</span> <span class="method">Book</span>(<span class="keyword">string</span> t) { title = t; } <span class="comment">// Бір параметрлі</span>
+            </div>
+
+            <p style="margin-top: 30px;">
+                Қорытындылай келе, конструкторлар — бұл кодтың қауіпсіздігі мен сауаттылығын қамтамасыз ететін құрал. Оларсыз ірі бағдарламалық жобаларды елестету мүмкін емес, себебі объектілерді қолмен толтыру қателіктерге (мысалы, бір өрісті ұмытып кетуге) әкеп соғады.
+            </p>
+
+             <div
+                style="margin-top: 50px; border-top: 1px solid #f1f5f9; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 15px;"></div>
+                <a href="./practice2.html" class="next-btn"
+                    style="background: #7c3aed; color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s;">ПРАКТИКАҒА
+                    ӨТУ →</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

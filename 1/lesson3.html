@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Айнымалылар және деректер типтері - Лекция</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    <style>
+        .code-block {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Consolas', monospace;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .type-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .type-table th, .type-table td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: left;
+        }
+        .type-table th { background: #f8faff; }
+        .important-note {
+            border-left: 5px solid #7d40e7;
+            background: #f5f3ff;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <span class="logo-icon"><_</span> <strong>C# ACADEMY</strong>
+                </a>
+            </div>
+            <nav class="nav-menu">
+                <a href="../index.html" class="nav-link">🏠 Басты</a>
+                <a href="../modules.html" class="nav-link active">📚 Модульдер</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="theory-container">
+        <div class="top-nav">
+            <a href="./module1.html" class="back-to-list">←Тізімге қайту</a>
+            <div class="tabs">
+                <a href="./lesson1.html" class="tab active">Теория</a>
+                <a href="./practice1.html" class="tab">Практика</a>
+                <span class="tab">Нәтиже</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="badge-theory">⚛️ ДЕРЕКТЕР</div>
+            <h1 class="theory-title">3. Айнымалылар және деректер типтері</h1>
+            
+            <div class="theory-text">
+                <h3>1. Айнымалы дегеніміз не?</h3>
+                <p>Бағдарламалауда <strong>айнымалы</strong> — бұл мәліметтерді сақтауға арналған жадтағы атауы бар ұяшық. Оны ішіне ақпарат салатын "қорап" ретінде елестетуге болады. C# — қатаң типтелген (strongly typed) тіл. Бұл дегеніміз, кез келген айнымалыны қолданбас бұрын оның қандай дерек сақтайтынын (сан ба, әріп пе, әлде мәтін бе) нақты көрсетуіңіз керек.</p>
+
+                <div class="important-note">
+                    C# тілінде айнымалыны жариялау құрылымы: <br>
+                    <strong>тип_атауы айнымалы_аты = мән;</strong>
+                </div>
+
+                <h3>2. Негізгі деректер типтері</h3>
+                <p>C# тілінде деректер типтері бірнеше үлкен топқа бөлінеді. Төменде ең жиі қолданылатын типтер көрсетілген:</p>
+
+                
+
+                <table class="type-table">
+                    <thead>
+                        <tr>
+                            <th>Тип атауы</th>
+                            <th>Сипаттамасы</th>
+                            <th>Мысалы</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>int</code></td>
+                            <td>Бүтін сандар (32 бит)</td>
+                            <td><code>int age = 18;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>double</code></td>
+                            <td>Нақты (бөлшек) сандар</td>
+                            <td><code>double price = 199.99;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>string</code></td>
+                            <td>Мәтіндік жолдар</td>
+                            <td><code>string name = "Aslan";</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>bool</code></td>
+                            <td>Логикалық (true/false)</td>
+                            <td><code>bool isReady = true;</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>char</code></td>
+                            <td>Жалғыз таңба</td>
+                            <td><code>char grade = 'A';</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>decimal</code></td>
+                            <td>Жоғары дәлдіктегі қаржылық сандар</td>
+                            <td><code>decimal balance = 1500.50m;</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>3. Атау беру ережелері (Naming Conventions)</h3>
+                <p>Айнымалыларға ат қоюда бағдарламашылар арасында қалыптасқан ережелер бар:</p>
+                <ul>
+                    <li><strong>Camel Case:</strong> Алғашқы сөз кіші әріппен, келесі сөздер бас әріппен басталады (мысалы: <code>userFirstName</code>, <code>totalOrderAmount</code>).</li>
+                    <li>Атау саннан басталмауы керек (<code>1number</code> — қате, <code>number1</code> — дұрыс).</li>
+                    <li>C# регистрге сезімтал тіл: <code>myValue</code> және <code>myvalue</code> — бұл екі бөлек айнымалы.</li>
+                </ul>
+
+                <div class="code-block">
+                    // Айнымалыларды қолдану мысалы<br>
+                    int apples = 5;<br>
+                    double weight = 1.5;<br>
+                    string message = "Себетте " + apples + " алма бар.";<br><br>
+                    Console.WriteLine(message); // Шығыс: Себетте 5 алма бар.
+                </div>
+
+                <h3>4. Тұрақтылар (Constants)</h3>
+                <p>Егер айнымалының мәні бағдарлама барысында ешқашан өзгермеуі керек болса (мысалы, Пи саны немесе жарық жылдамдығы), <code>const</code> кілттік сөзі қолданылады:</p>
+                <div class="code-block" style="background: #0f172a;">
+                    const double PI = 3.14159;<br>
+                    // PI = 3.14; // ҚАТЕ! Тұрақтыны өзгертуге болмайды.
+                </div>
+
+                <p>Осылайша, айнымалылар мен типтерді дұрыс қолдану бағдарламаның жадын тиімді пайдалануға және қателердің алдын алуға көмектеседі.</p>
+            </div>
+
+            <div class="card-action">
+                <a href="./pract2.html" class="next-btn">Практикаға өту <span>→</span></a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

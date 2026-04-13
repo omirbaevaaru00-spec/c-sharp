@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-ші Модуль Аяқталды! | C# Academy</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* 2-ші модуль үшін градиентті сәл өзгертіп, тереңірек көк-күлгін түстер қостым */
+            background: radial-gradient(circle at bottom left, #e0eafc 0%, #cfdef3 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .finish-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 60px 45px;
+            border-radius: 50px;
+            box-shadow: 0 40px 100px rgba(15, 23, 42, 0.1);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(60px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .icon-box {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 35px;
+            font-size: 55px;
+            color: white;
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .badge-module {
+            background: rgba(124, 58, 237, 0.1);
+            color: #7c3aed;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 15px;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        p {
+            font-size: 19px;
+            color: #475569;
+            line-height: 1.7;
+            margin-bottom: 45px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .primary-btn {
+            background: #0f172a;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 17px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.2);
+        }
+
+        .primary-btn:hover {
+            background: #1e293b;
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(15, 23, 42, 0.3);
+        }
+
+        .secondary-btn {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 12px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .secondary-btn:hover {
+            color: #7c3aed;
+        }
+
+        /* Конфетти стилі */
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="finish-card">
+        <div class="badge-module">Module 2 Complete</div>
+        <div class="icon-box">💎</div>
+        <h1>ОББ ШЕБЕРІ!</h1>
+        <p>Сіз <strong>"Объектіге Бағытталған Бағдарламалау"</strong> әлемін толық бағындырдыңыз. Енді сіздің кодтарыңыз нағыз архитектураға айналды!</p>
+        
+        <div class="btn-container">
+            <a href="../modules.html" class="primary-btn">МОДУЛЬДЕР ТІЗІМІНЕ</a>
+            <a href="./module3.html" class="secondary-btn">Келесі: Жоғары деңгейлі C# →</a>
+        </div>
+    </div>
+
+    <script>
+        // Конфетти генераторы
+        const colors = ['#7c3aed', '#3b82f6', '#10b981', '#f59e0b', '#f43f5e'];
+        for(let i=0; i<40; i++) {
+            let div = document.createElement('div');
+            div.className = 'confetti';
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.top = -20 + 'px';
+            div.style.background = colors[Math.floor(Math.random() * colors.length)];
+            div.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            
+            // Анимация
+            let duration = Math.random() * 3 + 2;
+            let delay = Math.random() * 5;
+            div.style.animation = `fall ${duration}s ${delay}s linear infinite`;
+            
+            document.body.appendChild(div);
+        }
+
+        // Құлау анимациясы үшін стиль қосу
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(110vh) rotate(720deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
